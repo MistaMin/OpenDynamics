@@ -1,0 +1,613 @@
+== plugin OpenDynamics (opendynamics) 1.1.0, formats: vst3,au,clap,lv2,aax, archs: arm64 x86_64
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/build /Volumes/Developer/OpenGrid/OpenDynamics/dist
+== Rust libraries
++ cargo build --release --manifest-path /Volumes/Developer/OpenGrid/OpenDynamics/Cargo.toml -p opendynamics --target aarch64-apple-darwin --lib
+   Compiling cfg-if v1.0.5
+   Compiling once_cell v1.21.4
+   Compiling serde_core v1.0.229
+   Compiling zerocopy v0.8.64
+   Compiling serde v1.0.229
+   Compiling allocator-api2 v0.2.21
+   Compiling num-traits v0.2.19
+   Compiling ahash v0.8.13
+   Compiling ttf-parser v0.20.0
+   Compiling zmij v1.0.23
+   Compiling strength_reduce v0.2.4
+   Compiling goodlookindri v0.2.1 (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/goodlookindri)
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.19
+   Compiling log v0.4.35
+   Compiling olm-api v0.1.0 (/Volumes/Developer/OpenGrid/OpenDynamics/crates/api)
+   Compiling memchr v2.8.3
+   Compiling dynamics v0.1.0 (/Volumes/Developer/OpenGrid/OpenDynamics/crates/dynamics)
+   Compiling dyn-deexpand v0.1.0 (/Volumes/Developer/OpenGrid/OpenDynamics/crates/dyn-deexpand)
+   Compiling dyn-decompress v0.1.0 (/Volumes/Developer/OpenGrid/OpenDynamics/crates/dyn-decompress)
+   Compiling num-integer v0.1.47
+   Compiling primal-check v0.3.4
+   Compiling transpose v0.2.3
+   Compiling num-complex v0.4.6
+   Compiling rustfft v6.4.1
+   Compiling openplugin-core v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-core)
+   Compiling openplugin-host v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-host)
+   Compiling hashbrown v0.14.5
+   Compiling openplugin-dsp v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-dsp)
+   Compiling fontdue v0.8.0
+   Compiling goodlookindri-shell v0.2.1 (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/goodlookindri/shell)
+   Compiling openplugin-dri v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-dri)
+   Compiling openplugin-targets v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-targets)
+   Compiling openplugin v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin)
+   Compiling opendynamics v1.1.0 (/Volumes/Developer/OpenGrid/OpenDynamics)
+    Finished `release` profile [optimized] target(s) in 1m 00s
++ cargo build --release --manifest-path /Volumes/Developer/OpenGrid/OpenDynamics/Cargo.toml -p opendynamics --target x86_64-apple-darwin --lib
+   Compiling cfg-if v1.0.5
+   Compiling once_cell v1.21.4
+   Compiling serde_core v1.0.229
+   Compiling zerocopy v0.8.64
+   Compiling serde v1.0.229
+   Compiling allocator-api2 v0.2.21
+   Compiling num-traits v0.2.19
+   Compiling ahash v0.8.13
+   Compiling ttf-parser v0.20.0
+   Compiling zmij v1.0.23
+   Compiling strength_reduce v0.2.4
+   Compiling goodlookindri v0.2.1 (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/goodlookindri)
+   Compiling serde_json v1.0.154
+   Compiling memchr v2.8.3
+   Compiling olm-api v0.1.0 (/Volumes/Developer/OpenGrid/OpenDynamics/crates/api)
+   Compiling itoa v1.0.19
+   Compiling log v0.4.35
+   Compiling dynamics v0.1.0 (/Volumes/Developer/OpenGrid/OpenDynamics/crates/dynamics)
+   Compiling dyn-decompress v0.1.0 (/Volumes/Developer/OpenGrid/OpenDynamics/crates/dyn-decompress)
+   Compiling dyn-deexpand v0.1.0 (/Volumes/Developer/OpenGrid/OpenDynamics/crates/dyn-deexpand)
+   Compiling hashbrown v0.14.5
+   Compiling num-integer v0.1.47
+   Compiling num-complex v0.4.6
+   Compiling transpose v0.2.3
+   Compiling primal-check v0.3.4
+   Compiling rustfft v6.4.1
+   Compiling fontdue v0.8.0
+   Compiling goodlookindri-shell v0.2.1 (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/goodlookindri/shell)
+   Compiling openplugin-core v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-core)
+   Compiling openplugin-host v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-host)
+   Compiling openplugin-dri v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-dri)
+   Compiling openplugin-targets v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-targets)
+   Compiling openplugin-dsp v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-dsp)
+   Compiling openplugin v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin)
+   Compiling opendynamics v1.1.0 (/Volumes/Developer/OpenGrid/OpenDynamics)
+    Finished `release` profile [optimized] target(s) in 1m 12s
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/build/universal
++ lipo -create /Volumes/Developer/OpenGrid/OpenDynamics/build/target/aarch64-apple-darwin/release/libopendynamics.dylib /Volumes/Developer/OpenGrid/OpenDynamics/build/target/x86_64-apple-darwin/release/libopendynamics.dylib -output /Volumes/Developer/OpenGrid/OpenDynamics/build/universal/libopendynamics.dylib
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/build/universal
++ lipo -create /Volumes/Developer/OpenGrid/OpenDynamics/build/target/aarch64-apple-darwin/release/libopendynamics.a /Volumes/Developer/OpenGrid/OpenDynamics/build/target/x86_64-apple-darwin/release/libopendynamics.a -output /Volumes/Developer/OpenGrid/OpenDynamics/build/universal/libopendynamics.a
++ cargo build --release --manifest-path /Volumes/Developer/OpenGrid/OpenDynamics/Cargo.toml -p opendynamics --target aarch64-apple-darwin --bin lv2_ttl
+   Compiling opendynamics v1.1.0 (/Volumes/Developer/OpenGrid/OpenDynamics)
+    Finished `release` profile [optimized] target(s) in 7.43s
+== CLAP
++ rm -rf /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/MacOS
++ cp /Volumes/Developer/OpenGrid/OpenDynamics/build/universal/libopendynamics.dylib /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/MacOS/OpenDynamics
++ install_name_tool -id @loader_path/OpenDynamics /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/MacOS/OpenDynamics
+== LV2
++ rm -rf /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2
++ cp /Volumes/Developer/OpenGrid/OpenDynamics/build/universal/libopendynamics.dylib /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib
++ install_name_tool -id @loader_path/OpenDynamics.dylib /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib
++ /Volumes/Developer/OpenGrid/OpenDynamics/build/target/aarch64-apple-darwin/release/lv2_ttl /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2 OpenDynamics
+== native shells (cmake)
++ cmake -S /Volumes/Developer/Dependencies/OpenPluginSDK/native -B /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DCMAKE_OSX_ARCHITECTURES=arm64\;x86_64 -DCMAKE_C_FLAGS=\ -ffile-prefix-map=\'~\'=home\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid\'=deps\ -ffile-prefix-map=\'/Volumes/Developer/Dependencies/OpenPluginSDK\'=openplugin-sdk\ -ffile-prefix-map=\'~/.cargo\'=cargo\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=workspace\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=plugin\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics/build\'=build\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/Water\ Channel/third_party/vst3sdk\'=vst3sdk\ -ffile-prefix-map=\'/Volumes/Developer/Dev\ Projects/AudioUnitSDK\'=ausdk\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/aax-sdk-2-8-1\'=aaxsdk -DCMAKE_CXX_FLAGS=\ -ffile-prefix-map=\'~\'=home\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid\'=deps\ -ffile-prefix-map=\'/Volumes/Developer/Dependencies/OpenPluginSDK\'=openplugin-sdk\ -ffile-prefix-map=\'~/.cargo\'=cargo\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=workspace\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=plugin\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics/build\'=build\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/Water\ Channel/third_party/vst3sdk\'=vst3sdk\ -ffile-prefix-map=\'/Volumes/Developer/Dev\ Projects/AudioUnitSDK\'=ausdk\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/aax-sdk-2-8-1\'=aaxsdk -DCMAKE_OBJCXX_FLAGS=\ -ffile-prefix-map=\'~\'=home\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid\'=deps\ -ffile-prefix-map=\'/Volumes/Developer/Dependencies/OpenPluginSDK\'=openplugin-sdk\ -ffile-prefix-map=\'~/.cargo\'=cargo\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=workspace\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=plugin\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics/build\'=build\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/Water\ Channel/third_party/vst3sdk\'=vst3sdk\ -ffile-prefix-map=\'/Volumes/Developer/Dev\ Projects/AudioUnitSDK\'=ausdk\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/aax-sdk-2-8-1\'=aaxsdk -DOP_RUST_LIB=/Volumes/Developer/OpenGrid/OpenDynamics/build/universal/libopendynamics.a -DOP_VST3_SDK=/Volumes/Developer/OpenGrid/Water\ Channel/third_party/vst3sdk -DOP_AU_SDK=/Volumes/Developer/Dev\ Projects/AudioUnitSDK -DOP_AAX_SDK=/Volumes/Developer/OpenGrid/aax-sdk-2-8-1 -DOP_ARA_SDK=/Volumes/Developer/Dependencies/ARA_SDK -DOP_BUILD_VST3=ON -DOP_BUILD_AU=ON -DOP_BUILD_AAX=ON -DOP_PRODUCT=OpenDynamics -DOP_BUNDLE_ID=com.opengrid.opendynamics -DOP_VERSION=1.1.0 -DOP_AU_VERSION=65792 -DOP_MANUFACTURER=OpenGrid -DOP_AU_SUBTYPE=ODyn -DOP_AU_MANUFACTURER=Ogrd -DOP_AU_TYPE=auto -DOP_EDITOR=ON -DOP_TAIL=OFF -DOP_AAX_PAGES=ON
+-- Role proofs not built: no libexample_role_tags.a (cargo build --release --lib -p example-role-tags)
+-- Expression proof not built: no libexample_expression_synth.a (cargo build --release --lib -p example-expression-synth)
+-- Identity proofs not built: no libexample_pinned_*.a (cargo build --release --lib -p example-pinned-a -p example-pinned-b -p example-pinned-plain-a -p example-pinned-plain-b)
+-- [SMTG] Check C++ compiler
+-- [SMTG] Building with Xcode version: 16.0
+-- [SMTG] SMTG_AAX_SDK_PATH is not set. If you need it, please download the AAX SDK!
+-- Audio Unit type from the plugin: aufx
+-- Configuring done (4.1s)
+-- Generating done (0.7s)
+-- Build files have been written to: /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake
++ cmake --build /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake --config Release -j 10 --target OpenPluginVST3 OpenPluginAU OpenPluginAAX OpenPluginARA
+[  0%] Building CXX object vst3-sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/coreiids.cpp.o
+[  5%] Building CXX object vst3-sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/conststringtable.cpp.o
+[  5%] Building CXX object vst3-sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/funknown.cpp.o
+[ 10%] Building CXX object vst3-sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/ustring.cpp.o
+[ 10%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/baseiids.cpp.o
+[ 10%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fbuffer.cpp.o
+[ 10%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fdynlib.cpp.o
+[ 15%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fdebug.cpp.o
+[ 15%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fobject.cpp.o
+[ 21%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fstreamer.cpp.o
+[ 21%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/fstring.cpp.o
+[ 21%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/timer.cpp.o
+[ 26%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/source/updatehandler.cpp.o
+[ 26%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/thread/source/fcondition.cpp.o
+[ 26%] Building CXX object vst3-sdk/CMakeFiles/base.dir/base/thread/source/flock.cpp.o
+[ 26%] Linking CXX static library ../lib/Release/libpluginterfaces.a
+[ 26%] Built target pluginterfaces
+[ 31%] Linking CXX static library ../lib/Release/libbase.a
+[ 31%] Built target base
+[ 31%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/commoniids.cpp.o
+[ 36%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/commonstringconvert.cpp.o
+[ 36%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/openurl.cpp.o
+[ 36%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/threadchecker_win32.cpp.o
+[ 36%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/systemclipboard_linux.cpp.o
+[ 42%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/systemclipboard_win32.cpp.o
+[ 42%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/threadchecker_linux.cpp.o
+[ 47%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/readfile.cpp.o
+[ 47%] Building OBJCXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/threadchecker_mac.mm.o
+[ 47%] Building CXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/vst/vstpresetfile.cpp.o
+[ 52%] Building OBJCXX object vst3-sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/systemclipboard_mac.mm.o
+[ 52%] Linking CXX static library ../lib/Release/libsdk_common.a
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: ../lib/Release/libsdk_common.a(systemclipboard_linux.cpp.o) has no symbols
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: ../lib/Release/libsdk_common.a(systemclipboard_win32.cpp.o) has no symbols
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: ../lib/Release/libsdk_common.a(threadchecker_linux.cpp.o) has no symbols
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: ../lib/Release/libsdk_common.a(threadchecker_win32.cpp.o) has no symbols
+[ 52%] Built target sdk_common
+[ 52%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/common/pluginview.cpp.o
+[ 52%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/main/moduleinit.cpp.o
+[ 57%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/main/pluginfactory.cpp.o
+[ 57%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/dataexchange.cpp.o
+[ 57%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/systemtime.cpp.o
+[ 63%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/stringconvert.cpp.o
+[ 63%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/testing.cpp.o
+[ 63%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstaudioeffect.cpp.o
+[ 68%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/vst2persistence.cpp.o
+[ 68%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstbus.cpp.o
+[ 73%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstcomponent.cpp.o
+[ 73%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstcomponentbase.cpp.o
+[ 73%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vsteditcontroller.cpp.o
+[ 78%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstinitiids.cpp.o
+[ 78%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstnoteexpressiontypes.cpp.o
+[ 78%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstparameters.cpp.o
+[ 84%] Building CXX object vst3-sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstrepresentation.cpp.o
+[ 84%] Linking CXX static library ../lib/Release/libsdk.a
+[ 84%] Built target sdk
+[ 84%] Building CXX object CMakeFiles/OpenPluginVST3.dir/vst3/OpenPluginVST3.cpp.o
+[ 84%] Building CXX object CMakeFiles/OpenPluginVST3.dir/Volumes/Developer/OpenGrid/Water_Channel/third_party/vst3sdk/public.sdk/source/main/macmain.cpp.o
+[ 84%] Building CXX object CMakeFiles/OpenPluginVST3.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Dispatch/ARAPlugInDispatch.cpp.o
+[ 89%] Building CXX object CMakeFiles/OpenPluginVST3.dir/ara/ara_glue.cpp.o
+[ 89%] Building CXX object CMakeFiles/OpenPluginVST3.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/PlugIn/ARAPlug.cpp.o
+[ 94%] Building CXX object CMakeFiles/OpenPluginVST3.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Utilities/ARAPitchInterpretation.cpp.o
+[ 94%] Building CXX object CMakeFiles/OpenPluginVST3.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Utilities/ARAChannelFormat.cpp.o
+[ 94%] Building C object CMakeFiles/OpenPluginVST3.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Debug/ARADebug.c.o
+[100%] Linking CXX CFBundle shared module OpenDynamics.vst3/Contents/MacOS/OpenDynamics
+/Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.vst3: replacing existing signature
+[100%] Built target OpenPluginVST3
+[  0%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/AUBase.cpp.o
+[ 14%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/AUBuffer.cpp.o
+[ 14%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/AUEffectBase.cpp.o
+[ 14%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/AUMIDIBase.cpp.o
+[ 14%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/AUBufferAllocator.cpp.o
+[ 28%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/AUMIDIEffectBase.cpp.o
+[ 28%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/AUOutputElement.cpp.o
+[ 28%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/AUScopeElement.cpp.o
+[ 42%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/AUInputElement.cpp.o
+[ 42%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/AUPlugInDispatch.cpp.o
+[ 57%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/ComponentBase.cpp.o
+[ 57%] Building CXX object CMakeFiles/openplugin_au_sdk.dir/Volumes/Developer/Dev_Projects/AudioUnitSDK/src/AudioUnitSDK/MusicDeviceBase.cpp.o
+[ 57%] Linking CXX static library libopenplugin_au_sdk.a
+[ 57%] Built target openplugin_au_sdk
+[ 71%] Building CXX object CMakeFiles/OpenPluginAU.dir/au/OpenPluginAU.cpp.o
+[ 71%] Building OBJCXX object CMakeFiles/OpenPluginAU.dir/au/OpenPluginAUView.mm.o
+[ 71%] Building CXX object CMakeFiles/OpenPluginAU.dir/ara/ara_glue.cpp.o
+[ 85%] Building CXX object CMakeFiles/OpenPluginAU.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/PlugIn/ARAPlug.cpp.o
+[ 85%] Building CXX object CMakeFiles/OpenPluginAU.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Dispatch/ARAPlugInDispatch.cpp.o
+[100%] Building CXX object CMakeFiles/OpenPluginAU.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Utilities/ARAPitchInterpretation.cpp.o
+[100%] Building CXX object CMakeFiles/OpenPluginAU.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Utilities/ARAChannelFormat.cpp.o
+[100%] Building C object CMakeFiles/OpenPluginAU.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Debug/ARADebug.c.o
+[100%] Linking CXX CFBundle shared module OpenDynamics.component/Contents/MacOS/OpenDynamics
+/Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.component: replacing existing signature
+/Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.component: replacing existing signature
+[100%] Built target OpenPluginAU
+[  0%] Building CXX object CMakeFiles/OpenPluginAAXPages.dir/aax/pages.cpp.o
+[  0%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CACFUnknown.cpp.o
+[  0%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CChunkDataParser.cpp.o
+[  5%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CEffectDirectData.cpp.o
+[  5%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CEffectGUI.cpp.o
+[  5%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CEffectParameters.cpp.o
+[ 11%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CHostProcessor.cpp.o
+[ 11%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CHostServices.cpp.o
+[ 11%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CMutex.cpp.o
+[ 16%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CPacketDispatcher.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CACFUnknown.cpp:33:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/CACFUnknown.h:39:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbaseapi.h:41:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CEffectDirectData.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_CEffectDirectData.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IEffectDirectData.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFEffectDirectData.h:45:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CEffectGUI.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_CEffectGUI.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IEffectGUI.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFEffectGUI.h:47:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CEffectParameters.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_CEffectParameters.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IEffectParameters.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFEffectParameters.h:49:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CHostProcessor.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_CHostProcessor.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IEffectParameters.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFEffectParameters.h:49:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CHostServices.cpp:29:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VHostServices.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+1 warning generated.
+[ 16%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CParameter.cpp.o
+[ 16%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CParameterManager.cpp.o
+[ 22%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CSessionDocumentClient.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CSessionDocumentClient.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_CSessionDocumentClient.h:35:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_ISessionDocumentClient.h:35:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFSessionDocumentClient.h:40:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_UIDs.h:39:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+1 warning generated.
+1 warning generated.
+[ 22%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CString.cpp.o
+[ 22%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CTask.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CTask.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_CTask.h:39:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFTask.h:46:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CPacketDispatcher.cpp:33:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IEffectParameters.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFEffectParameters.h:49:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+[ 27%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CTaskAgent.cpp.o
+[ 27%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CUIDs.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CTaskAgent.cpp:27:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_CTaskAgent.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_ITaskAgent.h:35:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFTaskAgent.h:43:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CUIDs.cpp:33:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+1 warning generated.
+[ 27%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CommonConversions.cpp.o
+[ 33%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_IEffectDirectData.cpp.o
+1 warning generated.
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_IEffectDirectData.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IEffectDirectData.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFEffectDirectData.h:45:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+1 warning generated.
+[ 33%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_IEffectGUI.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_IEffectGUI.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IEffectGUI.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFEffectGUI.h:47:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+[ 33%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_IEffectParameters.cpp.o
+1 warning generated.
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_IEffectParameters.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IEffectParameters.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFEffectParameters.h:49:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+[ 38%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_IHostProcessor.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_IHostProcessor.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IHostProcessor.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFHostProcessor.h:45:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+[ 38%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_ISessionDocumentClient.cpp.o
+[ 44%] Linking CXX executable OpenPluginAAXPages
+1 warning generated.
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_ISessionDocumentClient.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_ISessionDocumentClient.h:35:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFSessionDocumentClient.h:40:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_UIDs.h:39:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+[ 44%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_ITaskAgent.cpp.o
+[ 50%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_Init.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_ITaskAgent.cpp:27:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_ITaskAgent.h:35:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFTaskAgent.h:43:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_Init.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_Init.h:37:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+[ 50%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_Properties.cpp.o
+[ 50%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_SliderConversions.cpp.o
+[ 55%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VAutomationDelegate.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VAutomationDelegate.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VAutomationDelegate.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFAutomationDelegate.h:45:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+[ 55%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VCollection.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VCollection.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VCollection.h:39:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFCollection.h:43:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbaseapi.h:41:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+[ 55%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VComponentDescriptor.cpp.o
+[ 61%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VController.cpp.o
+[ 61%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VDataBufferWrapper.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VComponentDescriptor.cpp:27:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VComponentDescriptor.h:40:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFComponentDescriptor.h:47:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VDataBufferWrapper.cpp:31:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VDataBufferWrapper.h:36:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/ACFPtr.h:35:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+[ 61%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VDescriptionHost.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VController.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VController.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFController.h:46:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VDescriptionHost.cpp:25:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VDescriptionHost.h:29:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/ACFPtr.h:35:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+[ 66%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VEffectDescriptor.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VEffectDescriptor.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VEffectDescriptor.h:39:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFEffectDescriptor.h:46:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+[ 66%] Built target OpenPluginAAXPages
+[ 66%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VFeatureInfo.cpp.o
+[ 66%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VHostProcessorDelegate.cpp.o
+1 warning generated.
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VFeatureInfo.cpp:25:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VFeatureInfo.h:29:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/ACFPtr.h:35:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VHostProcessorDelegate.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VHostProcessorDelegate.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFHostProcessorDelegate.h:43:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+1 warning generated.
+[ 72%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VHostServices.cpp.o
+[ 72%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VHostTaskAgent.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VHostServices.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VHostServices.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VHostTaskAgent.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VHostTaskAgent.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IHostTaskAgent.h:39:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/CACFUnknown.h:39:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbaseapi.h:41:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+1 warning generated.
+[ 72%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VPageTable.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VPageTable.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VPageTable.h:28:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFPageTable.h:36:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+[ 77%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VPrivateDataAccess.cpp.o
+1 warning generated.
+1 warning generated.
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VPrivateDataAccess.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VPrivateDataAccess.h:37:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFPrivateDataAccess.h:45:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+[ 77%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VPropertyMap.cpp.o
+1 warning generated.
+[ 83%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VTask.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VPropertyMap.cpp:27:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VPropertyMap.h:39:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFPropertyMap.h:45:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+[ 83%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VSessionDocument.cpp.o
+[ 83%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VTransport.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VTask.cpp:27:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VTask.h:36:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_ITask.h:36:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFTask.h:46:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VSessionDocument.cpp:27:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VSessionDocument.h:35:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_ISessionDocument.h:36:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_UIDs.h:39:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VTransport.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VTransport.h:40:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFTransport.h:46:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+[ 83%] Building CXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VViewContainer.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_VViewContainer.cpp:26:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_VViewContainer.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFViewContainer.h:47:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+[ 88%] Building OBJCXX object CMakeFiles/openplugin_aax_sdk.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Libs/AAXLibrary/source/AAX_CAutoreleasePool.OSX.mm.o
+1 warning generated.
+1 warning generated.
+1 warning generated.
+1 warning generated.
+1 warning generated.
+[ 88%] Linking CXX static library libopenplugin_aax_sdk.a
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: libopenplugin_aax_sdk.a(AAX_CommonConversions.cpp.o) has no symbols
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: for architecture: x86_64 file: libopenplugin_aax_sdk.a(AAX_Properties.cpp.o) has no symbols
+[ 88%] Built target openplugin_aax_sdk
+[ 88%] Building CXX object CMakeFiles/OpenPluginAAX.dir/aax/OpenPluginAAXDescribe.cpp.o
+[ 88%] Building CXX object CMakeFiles/OpenPluginAAX.dir/aax/OpenPluginAAXParameters.cpp.o
+[ 94%] Building CXX object CMakeFiles/OpenPluginAAX.dir/aax/OpenPluginAAXState.cpp.o
+[ 94%] Building CXX object CMakeFiles/OpenPluginAAX.dir/aax/OpenPluginAAXProcess.cpp.o
+[ 94%] Building CXX object CMakeFiles/OpenPluginAAX.dir/aax/OpenPluginAAXGUI.cpp.o
+[100%] Building CXX object CMakeFiles/OpenPluginAAX.dir/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_Exports.cpp.o
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_Exports.cpp:32:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_Init.h:37:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+In file included from /Volumes/Developer/Dependencies/OpenPluginSDK/native/aax/OpenPluginAAXGUI.cpp:5:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_CEffectGUI.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IEffectGUI.h:38:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/AAX_IACFEffectGUI.h:47:
+In file included from /Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfunknown.h:36:
+/Volumes/Developer/OpenGrid/aax-sdk-2-8-1/Interfaces/ACF/acfbasetypes.h:340:8: warning: 'TARGET_OS_IOS' is not defined, evaluates to 0 [-Wundef-prefix=TARGET_OS_]
+  340 | #elif (TARGET_OS_IOS)
+      |        ^
+1 warning generated.
+[100%] Linking CXX CFBundle shared module OpenDynamics.aaxplugin/Contents/MacOS/OpenDynamics
+/Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.aaxplugin: replacing existing signature
+[100%] Built target OpenPluginAAX
+[  0%] Building CXX object CMakeFiles/OpenPluginARA.dir/ara/ara_c.cpp.o
+[ 50%] Building CXX object CMakeFiles/OpenPluginARA.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/PlugIn/ARAPlug.cpp.o
+[ 50%] Building CXX object CMakeFiles/OpenPluginARA.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Dispatch/ARAPlugInDispatch.cpp.o
+[ 50%] Building CXX object CMakeFiles/OpenPluginARA.dir/ara/ara_glue.cpp.o
+[100%] Building CXX object CMakeFiles/OpenPluginARA.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Utilities/ARAPitchInterpretation.cpp.o
+[100%] Building C object CMakeFiles/OpenPluginARA.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Debug/ARADebug.c.o
+[100%] Building CXX object CMakeFiles/OpenPluginARA.dir/Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/Utilities/ARAChannelFormat.cpp.o
+[100%] Linking CXX shared library libOpenPluginARA.dylib
+[100%] Built target OpenPluginARA
++ rm -rf /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3
++ cp -R /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.vst3 /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3
++ rm -rf /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component
++ cp -R /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.component /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component
++ rm -rf /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin
++ cp -R /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.aaxplugin /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources
++ cp /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/libOpenPluginARA.dylib /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
++ install_name_tool -id @loader_path/libOpenPluginARA.dylib /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
++ cp /Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/LICENSE.txt /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/ARA-SDK-LICENSE.txt
++ cp /Volumes/Developer/Dependencies/ARA_SDK/NOTICE.txt /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/ARA-SDK-NOTICE.txt
+== signing: ad-hoc
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib: replacing existing signature
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap: replacing existing signature
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib: replacing existing signature
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3: replacing existing signature
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component: replacing existing signature
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin: replacing existing signature
+== checks
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin
+install name: @loader_path/libOpenPluginARA.dylib
+install name: @loader_path/OpenDynamics.dylib
+no build path found in any binary
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/MacOS/OpenDynamics
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3/Contents/MacOS/OpenDynamics
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component/Contents/MacOS/OpenDynamics
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin/Contents/MacOS/OpenDynamics
+== done: /Volumes/Developer/OpenGrid/OpenDynamics/dist

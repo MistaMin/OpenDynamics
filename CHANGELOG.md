@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 (2026-11-28)
+
+- Builds against OpenPluginSDK 1777483. The SDK now applies a plain parameter event from the VST3, Audio Unit and AAX
+  shells in the host's value space (no change for OpenDynamics, whose parameters are not normalized in the shells), and
+  its conformance kit reports an output peak over the bound as a warning instead of a failure. No change to the sound,
+  the parameters or saved state.
+
 ## 1.1.0 (2026-11-27)
 
 - Auto Loudness: LOUDNESS in the section bar opens a panel that sets all five sections so the output reaches a loudness

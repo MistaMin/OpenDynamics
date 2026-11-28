@@ -9,8 +9,9 @@ By OpenGrid.
 |---|---|---|---|---|
 | ![Auto Loudness](docs/images/comp-auto-light.png) | ![3D view](docs/images/comp-3d-dark.png) | ![Decompressor](docs/images/decomp-ceiling-light.png) | ![Gate](docs/images/gate-dark.png) | ![Limiter](docs/images/limit-timing-dark.png) |
 
-## Version 1.1.0
+## Version 1.1.1
 
+- 1.1.1 is 1.1.0 built on a newer OpenPluginSDK: the same sound, parameters and sessions.
 - New: Auto Loudness sets all five sections to reach a loudness target under a true-peak ceiling, from a measurement
   while the song plays, from a clip the host hands over through ARA 2, or from a clip dropped on the window.
 - Decompressor, Gate / Expander, Compressor, De-Expander and Limiter in one plugin, in that order.
@@ -21,13 +22,13 @@ By OpenGrid.
 
 ## Download
 
-From the [1.1.0 release](https://github.com/MistaMin/OpenDynamics/releases/tag/v1.1.0):
+From the [1.1.1 release](https://github.com/MistaMin/OpenDynamics/releases/tag/v1.1.1):
 
 | Download | System | Formats |
 |---|---|---|
-| [`OpenDynamics-1.1.0-macos.pkg`](https://github.com/MistaMin/OpenDynamics/releases/download/v1.1.0/OpenDynamics-1.1.0-macos.pkg) | macOS 11 or later, Apple silicon and Intel | VST3, Audio Unit, CLAP (each with ARA 2), LV2, AAX |
-| [`OpenDynamics-1.1.0-windows-x64-setup.exe`](https://github.com/MistaMin/OpenDynamics/releases/download/v1.1.0/OpenDynamics-1.1.0-windows-x64-setup.exe) | Windows 10 or later, x64 | VST3 (with ARA 2), CLAP, LV2 |
-| [`OpenDynamics-1.1.0-linux-x86_64.tar.gz`](https://github.com/MistaMin/OpenDynamics/releases/download/v1.1.0/OpenDynamics-1.1.0-linux-x86_64.tar.gz) | Linux x86_64 | VST3 (with ARA 2), CLAP, LV2 |
+| [`OpenDynamics-1.1.1-macos.pkg`](https://github.com/MistaMin/OpenDynamics/releases/download/v1.1.1/OpenDynamics-1.1.1-macos.pkg) | macOS 11 or later, Apple silicon and Intel | VST3, Audio Unit, CLAP (each with ARA 2), LV2, AAX |
+| [`OpenDynamics-1.1.1-windows-x64-setup.exe`](https://github.com/MistaMin/OpenDynamics/releases/download/v1.1.1/OpenDynamics-1.1.1-windows-x64-setup.exe) | Windows 10 or later, x64 | VST3 (with ARA 2), CLAP, LV2 |
+| [`OpenDynamics-1.1.1-linux-x86_64.tar.gz`](https://github.com/MistaMin/OpenDynamics/releases/download/v1.1.1/OpenDynamics-1.1.1-linux-x86_64.tar.gz) | Linux x86_64 | VST3 (with ARA 2), CLAP, LV2 |
 
 The macOS installer is signed with Developer ID and notarized by Apple; the AAX is signed with PACE Eden. The Windows
 installer is not code-signed, so SmartScreen may ask before it runs. The Windows and Linux builds are made by GitHub
