@@ -5,8 +5,11 @@ in one plugin, each a pure gain stage with an exact static curve.
 
 ## What is new
 
-- 1.1.1 is 1.1.0 built against a newer OpenPluginSDK (1777483). The sound, the parameters and saved sessions are the
-  same as in 1.1.0; sessions from 1.1.0 and 1.0.0 Beta open with their settings.
+- Audio Unit: the sidechain input is there from the start, so a host that only reads the number of inputs (Logic)
+  offers it for the external key.
+- macOS editor: a control's highlight clears when the pointer leaves the window.
+- Built against OpenPluginSDK 247999b. The sound, the parameters and saved sessions are the same as in 1.1.0; sessions
+  from 1.1.0 and 1.0.0 Beta open with their settings.
 - For what 1.1.0 added (Auto Loudness, ARA 2, clip drag and drop), see the
   [1.1.0 release](https://github.com/MistaMin/OpenDynamics/releases/tag/v1.1.0) and `CHANGELOG.md`.
 

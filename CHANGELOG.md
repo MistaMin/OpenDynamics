@@ -1,11 +1,14 @@
 # Changelog
 
-## 1.1.1 (2026-11-28)
+## 1.1.1 (unreleased)
 
-- Builds against OpenPluginSDK 1777483. The SDK now applies a plain parameter event from the VST3, Audio Unit and AAX
-  shells in the host's value space (no change for OpenDynamics, whose parameters are not normalized in the shells), and
-  its conformance kit reports an output peak over the bound as a warning instead of a failure. No change to the sound,
-  the parameters or saved state.
+- Audio Unit: the sidechain input is there from the start, so a host that only reads the number of inputs (Logic)
+  offers it for the external key. With nothing connected the plugin works as before.
+- macOS editor: a control's highlight clears when the pointer leaves the window.
+- Builds against OpenPluginSDK 247999b. Besides the two changes above, the SDK applies a plain parameter event from the
+  VST3, Audio Unit and AAX shells in the host's value space (no change for OpenDynamics, whose parameters are not
+  normalized in the shells), and its conformance kit reports an output peak over the bound as a warning instead of a
+  failure. No change to the sound, the parameters or saved state.
 
 ## 1.1.0 (2026-11-27)
 

@@ -1,0 +1,108 @@
+== plugin OpenDynamics (opendynamics) 1.1.1, formats: vst3,au,clap,lv2,aax, archs: arm64 x86_64
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/build /Volumes/Developer/OpenGrid/OpenDynamics/dist
+== Rust libraries
++ cargo build --release --manifest-path /Volumes/Developer/OpenGrid/OpenDynamics/Cargo.toml -p opendynamics --target aarch64-apple-darwin --lib
+   Compiling openplugin-dri v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-dri)
+   Compiling openplugin-targets v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-targets)
+   Compiling openplugin v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin)
+   Compiling opendynamics v1.1.1 (/Volumes/Developer/OpenGrid/OpenDynamics)
+    Finished `release` profile [optimized] target(s) in 21.01s
++ cargo build --release --manifest-path /Volumes/Developer/OpenGrid/OpenDynamics/Cargo.toml -p opendynamics --target x86_64-apple-darwin --lib
+   Compiling openplugin-dri v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-dri)
+   Compiling openplugin-targets v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin-targets)
+   Compiling openplugin v1.0.0-beta (/Volumes/Developer/Dependencies/OpenPluginSDK/crates/openplugin)
+   Compiling opendynamics v1.1.1 (/Volumes/Developer/OpenGrid/OpenDynamics)
+    Finished `release` profile [optimized] target(s) in 13.10s
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/build/universal
++ lipo -create /Volumes/Developer/OpenGrid/OpenDynamics/build/target/aarch64-apple-darwin/release/libopendynamics.dylib /Volumes/Developer/OpenGrid/OpenDynamics/build/target/x86_64-apple-darwin/release/libopendynamics.dylib -output /Volumes/Developer/OpenGrid/OpenDynamics/build/universal/libopendynamics.dylib
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/build/universal
++ lipo -create /Volumes/Developer/OpenGrid/OpenDynamics/build/target/aarch64-apple-darwin/release/libopendynamics.a /Volumes/Developer/OpenGrid/OpenDynamics/build/target/x86_64-apple-darwin/release/libopendynamics.a -output /Volumes/Developer/OpenGrid/OpenDynamics/build/universal/libopendynamics.a
++ cargo build --release --manifest-path /Volumes/Developer/OpenGrid/OpenDynamics/Cargo.toml -p opendynamics --target aarch64-apple-darwin --bin lv2_ttl
+   Compiling opendynamics v1.1.1 (/Volumes/Developer/OpenGrid/OpenDynamics)
+    Finished `release` profile [optimized] target(s) in 8.13s
+== CLAP
++ rm -rf /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/MacOS
++ cp /Volumes/Developer/OpenGrid/OpenDynamics/build/universal/libopendynamics.dylib /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/MacOS/OpenDynamics
++ install_name_tool -id @loader_path/OpenDynamics /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/MacOS/OpenDynamics
+== LV2
++ rm -rf /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2
++ cp /Volumes/Developer/OpenGrid/OpenDynamics/build/universal/libopendynamics.dylib /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib
++ install_name_tool -id @loader_path/OpenDynamics.dylib /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib
++ /Volumes/Developer/OpenGrid/OpenDynamics/build/target/aarch64-apple-darwin/release/lv2_ttl /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2 OpenDynamics
+== native shells (cmake)
++ cmake -S /Volumes/Developer/Dependencies/OpenPluginSDK/native -B /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DCMAKE_OSX_ARCHITECTURES=arm64\;x86_64 -DCMAKE_C_FLAGS=\ -ffile-prefix-map=\'~\'=home\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid\'=deps\ -ffile-prefix-map=\'/Volumes/Developer/Dependencies/OpenPluginSDK\'=openplugin-sdk\ -ffile-prefix-map=\'~/.cargo\'=cargo\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=workspace\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=plugin\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics/build\'=build\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/Water\ Channel/third_party/vst3sdk\'=vst3sdk\ -ffile-prefix-map=\'/Volumes/Developer/Dev\ Projects/AudioUnitSDK\'=ausdk\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/aax-sdk-2-8-1\'=aaxsdk -DCMAKE_CXX_FLAGS=\ -ffile-prefix-map=\'~\'=home\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid\'=deps\ -ffile-prefix-map=\'/Volumes/Developer/Dependencies/OpenPluginSDK\'=openplugin-sdk\ -ffile-prefix-map=\'~/.cargo\'=cargo\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=workspace\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=plugin\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics/build\'=build\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/Water\ Channel/third_party/vst3sdk\'=vst3sdk\ -ffile-prefix-map=\'/Volumes/Developer/Dev\ Projects/AudioUnitSDK\'=ausdk\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/aax-sdk-2-8-1\'=aaxsdk -DCMAKE_OBJCXX_FLAGS=\ -ffile-prefix-map=\'~\'=home\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid\'=deps\ -ffile-prefix-map=\'/Volumes/Developer/Dependencies/OpenPluginSDK\'=openplugin-sdk\ -ffile-prefix-map=\'~/.cargo\'=cargo\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=workspace\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics\'=plugin\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/OpenDynamics/build\'=build\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/Water\ Channel/third_party/vst3sdk\'=vst3sdk\ -ffile-prefix-map=\'/Volumes/Developer/Dev\ Projects/AudioUnitSDK\'=ausdk\ -ffile-prefix-map=\'/Volumes/Developer/OpenGrid/aax-sdk-2-8-1\'=aaxsdk -DOP_RUST_LIB=/Volumes/Developer/OpenGrid/OpenDynamics/build/universal/libopendynamics.a -DOP_VST3_SDK=/Volumes/Developer/OpenGrid/Water\ Channel/third_party/vst3sdk -DOP_AU_SDK=/Volumes/Developer/Dev\ Projects/AudioUnitSDK -DOP_AAX_SDK=/Volumes/Developer/OpenGrid/aax-sdk-2-8-1 -DOP_ARA_SDK=/Volumes/Developer/Dependencies/ARA_SDK -DOP_BUILD_VST3=ON -DOP_BUILD_AU=ON -DOP_BUILD_AAX=ON -DOP_PRODUCT=OpenDynamics -DOP_BUNDLE_ID=com.opengrid.opendynamics -DOP_VERSION=1.1.1 -DOP_AU_VERSION=65793 -DOP_MANUFACTURER=OpenGrid -DOP_AU_SUBTYPE=ODyn -DOP_AU_MANUFACTURER=Ogrd -DOP_AU_TYPE=auto -DOP_EDITOR=ON -DOP_TAIL=OFF -DOP_AAX_PAGES=ON
+-- Role proofs not built: no libexample_role_tags.a (cargo build --release --lib -p example-role-tags)
+-- Expression proof not built: no libexample_expression_synth.a (cargo build --release --lib -p example-expression-synth)
+-- Identity proofs not built: no libexample_pinned_*.a (cargo build --release --lib -p example-pinned-a -p example-pinned-b -p example-pinned-plain-a -p example-pinned-plain-b)
+-- [SMTG] Check C++ compiler
+-- [SMTG] Building with Xcode version: 16.0
+-- [SMTG] SMTG_AAX_SDK_PATH is not set. If you need it, please download the AAX SDK!
+-- Audio Unit type from the plugin: aufx
+-- Configuring done (7.4s)
+-- Generating done (3.0s)
+-- Build files have been written to: /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake
++ cmake --build /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake --config Release -j 10 --target OpenPluginVST3 OpenPluginAU OpenPluginAAX OpenPluginARA
+[ 10%] Built target pluginterfaces
+[ 31%] Built target base
+[ 52%] Built target sdk_common
+[ 84%] Built target sdk
+[ 89%] Linking CXX CFBundle shared module OpenDynamics.vst3/Contents/MacOS/OpenDynamics
+/Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.vst3: replacing existing signature
+[100%] Built target OpenPluginVST3
+[ 57%] Built target openplugin_au_sdk
+[ 71%] Building CXX object CMakeFiles/OpenPluginAU.dir/au/OpenPluginAU.cpp.o
+[ 71%] Linking CXX CFBundle shared module OpenDynamics.component/Contents/MacOS/OpenDynamics
+/Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.component: replacing existing signature
+/Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.component: replacing existing signature
+[100%] Built target OpenPluginAU
+[  5%] Linking CXX executable OpenPluginAAXPages
+[  5%] Built target OpenPluginAAXPages
+[ 88%] Built target openplugin_aax_sdk
+[ 88%] Linking CXX CFBundle shared module OpenDynamics.aaxplugin/Contents/MacOS/OpenDynamics
+/Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.aaxplugin: replacing existing signature
+[100%] Built target OpenPluginAAX
+[100%] Built target OpenPluginARA
++ rm -rf /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3
++ cp -R /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.vst3 /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3
++ rm -rf /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component
++ cp -R /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.component /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component
++ rm -rf /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin
++ cp -R /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/OpenDynamics.aaxplugin /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin
++ mkdir -p /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources
++ cp /Volumes/Developer/OpenGrid/OpenDynamics/build/cmake/libOpenPluginARA.dylib /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
++ install_name_tool -id @loader_path/libOpenPluginARA.dylib /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
++ cp /Volumes/Developer/Dependencies/ARA_SDK/ARA_Library/LICENSE.txt /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/ARA-SDK-LICENSE.txt
++ cp /Volumes/Developer/Dependencies/ARA_SDK/NOTICE.txt /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/ARA-SDK-NOTICE.txt
+== signing: ad-hoc
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib: replacing existing signature
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap: replacing existing signature
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib: replacing existing signature
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3: replacing existing signature
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component: replacing existing signature
++ codesign --force --deep --sign - /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin
+/Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin: replacing existing signature
+== checks
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component
+codesign ok: /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin
+install name: @loader_path/libOpenPluginARA.dylib
+install name: @loader_path/OpenDynamics.dylib
+no build path found in any binary
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/MacOS/OpenDynamics
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.lv2/OpenDynamics.dylib
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.vst3/Contents/MacOS/OpenDynamics
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.component/Contents/MacOS/OpenDynamics
+architectures (x86_64 arm64): /Volumes/Developer/OpenGrid/OpenDynamics/dist/OpenDynamics.aaxplugin/Contents/MacOS/OpenDynamics
+== done: /Volumes/Developer/OpenGrid/OpenDynamics/dist

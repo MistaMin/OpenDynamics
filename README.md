@@ -11,7 +11,8 @@ By OpenGrid.
 
 ## Version 1.1.1
 
-- 1.1.1 is 1.1.0 built on a newer OpenPluginSDK: the same sound, parameters and sessions.
+- 1.1.1: the Audio Unit offers its sidechain input in every host, and the macOS editor clears a highlight when the
+  pointer leaves. The sound, the parameters and saved sessions are the same as in 1.1.0.
 - New: Auto Loudness sets all five sections to reach a loudness target under a true-peak ceiling, from a measurement
   while the song plays, from a clip the host hands over through ARA 2, or from a clip dropped on the window.
 - Decompressor, Gate / Expander, Compressor, De-Expander and Limiter in one plugin, in that order.
