@@ -11,9 +11,10 @@ By OpenGrid.
 
 ## Version 1.1.1
 
-- 1.1.1: the Audio Unit offers its sidechain input in every host, and the macOS editor clears a highlight when the
-  pointer leaves. The sound, the parameters and saved sessions are the same as in 1.1.0.
-- New: Auto Loudness sets all five sections to reach a loudness target under a true-peak ceiling, from a measurement
+- 1.1.1: the Audio Unit's sidechain input is there from the start, for hosts that only count a plugin's inputs, and
+  the macOS editor clears a highlight when the pointer leaves. The sound, the parameters and saved sessions are the
+  same as in 1.1.0.
+- Since 1.1.0: Auto Loudness sets all five sections to reach a loudness target under a true-peak ceiling, from a measurement
   while the song plays, from a clip the host hands over through ARA 2, or from a clip dropped on the window.
 - Decompressor, Gate / Expander, Compressor, De-Expander and Limiter in one plugin, in that order.
 - Look-ahead that lands the gain on a transient's first sample, or Zero Latency; auto attack and release everywhere.

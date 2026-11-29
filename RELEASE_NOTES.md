@@ -39,22 +39,24 @@ No standalone app.
   conformance kit, soak over 200 seeds, strict fuzz, and the bench against its baseline.
 - Validators: auval, pluginval at strictness 10 (VST3 and Audio Unit), clap-validator, AAX Validator 6 of 6.
 - Host tests in REAPER (VST3, CLAP) and OpenGrid9 (Audio Unit, LV2): load, sound, every parameter changes the sound,
-  every parameter is shown in the editor, save and reopen, editor open and close.
-- Pro Tools 2025.10 (the same code, test build before the version change): a 1.0.0 Beta session opens with its settings and levels, a knob moved in the editor changes the
-  sound at once, Zero Latency changes the delay compensation at once, save and reopen.
+  save and reopen, editor open and close; in REAPER also every parameter is shown in the editor.
+- The Audio Unit reports two inputs to auval, the second named "Sidechain" (1.1.0: one).
 - Windows and Linux: built and tested by GitHub Actions (automated tests and the ARA SDK test host).
 
 ## Known limits
 
-- In host tests, a run now and then goes silent part of the way through (seen in REAPER, in VST3 and CLAP: twice in
-  about nine runs for this release, once for two renders and once until the end of the run; the reruns passed). Both
-  times no audio reached the plugin's processing, which points at the host, but the cause is not proven. Reloading the
-  plugin brings the sound back.
+- In host tests, a run now and then goes silent part of the way through (seen for 1.1.0 in REAPER, VST3 and CLAP;
+  the reruns passed). Both times no audio reached the plugin's processing, which points at the host, but the cause is
+  not proven. Reloading the plugin brings the sound back. For 1.1.1, one OpenGrid9 LV2 run had two renders of the same
+  settings differ (by -44 dB); the rerun matched exactly. The cause is not known.
 - In REAPER, a VST3 instance reports a Zero Latency change one render late; CLAP reports it at once.
 - Switching Zero Latency during playback restarts the sections, so the level rises for a moment until they catch up.
 - Very loud targets under a tight ceiling (for example -9 LUFS at -0.5 dBTP) are not reached on bright material: the
   limiter limits sample peaks, not the peaks between samples.
-- The Windows and Linux builds have not been tested in a host. Logic Pro and hosts not named above have not been tested.
+- 1.1.1 has not been tested in Pro Tools; 1.1.0 was (a 1.0.0 Beta session opens with its settings, the editor and Zero
+  Latency act at once, save and reopen). The 1.1.1 AAX passed the AAX Validator.
+- Logic Pro has not been tested, so the sidechain input there is checked only through auval.
+- The Windows and Linux builds have not been tested in a host. Hosts not named above have not been tested.
 
 ## Files
 
