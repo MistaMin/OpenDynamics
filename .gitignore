@@ -36,6 +36,16 @@ qa/**/signed/
 qa/**/*.aaxplugin
 qa/**/.burnthrough.lock
 # Avid material under the developer agreement (AAX Validator output, the burnthrough grid): local only
-qa/**/aax/
+qa/**/aax*/
 qa/**/aax-run.log
 qa/**/protools/
+# Host run working files: OpenGrid9 run homes (links into the user's home) and sessions, REAPER backups, console logs
+qa/**/home/
+qa/**/session/
+qa/**/Backups/
+qa/**/winlist
+qa/**/fx.txt
+qa/**/opengrid*.log
+qa/**/*launch*.out
+qa/**/*suite.out
+qa/**/hosts.out
