@@ -2,6 +2,8 @@
 
 ## 1.1.1 (unreleased)
 
+- With Auto Gain on, every export starts the same. A second CLAP export began with the gain learned in the first or in
+  playback. Playback keeps what Auto Gain has learned.
 - Audio Unit: the sidechain input is there from the start, so a host that only reads the number of inputs (Logic)
   offers it for the external key. With nothing connected the plugin works as before.
 - macOS editor: a control's highlight clears when the pointer leaves the window.
