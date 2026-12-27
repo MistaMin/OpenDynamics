@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Builds against OpenPluginSDK 25de1de. Parameters and saved state are unchanged.
+- With Auto Gain on, every export starts the same. A second CLAP export began with the gain learned in the first or in
+  playback. Playback keeps what Auto Gain has learned.
+- VST3: an offline render starts on the session's settings, and no unprocessed input gets into it.
+- CLAP: automating Zero Latency or Look-Ahead no longer lets unprocessed input into a render. In an offline render the
+  host learns of the new latency only after the render, so the sound after the change stays shifted by the difference
+  (10 ms for Zero Latency at the defaults, up to 10 ms for Look-Ahead) until its end.
+- VST3 on Linux: closing the editor while the parameter menu is open no longer crashes REAPER, and Escape no longer opens
+  a second menu.
+- Windows and Linux: a control's hover highlight clears when the pointer leaves the editor.
+
 ## 1.1.1 (unreleased)
 
 - Audio Unit: the sidechain input is there from the start, so a host that only reads the number of inputs (Logic)

@@ -294,6 +294,7 @@ pub struct OpenDynamics {
     dip: f32,
     dip_step: f32,
     autogain: autogain::AutoGain,
+    offline: bool,
     /// Delta as asked and how far it is faded in (0..1, a 50 ms glide so it never clicks).
     delta: bool,
     delta_mix: f32,
@@ -392,6 +393,7 @@ impl Default for OpenDynamics {
             dip: 1.0,
             dip_step: 1.0,
             autogain: autogain::AutoGain::new(48_000.0, false),
+            offline: false,
             delta: false,
             delta_mix: 0.0,
             key_hold: 0,
@@ -604,6 +606,12 @@ impl OpenDynamics {
         }
     }
 
+    /// An export starts with nothing learned before it, so each one is the same. Playback keeps what
+    /// Auto Gain has learned: hosts reset at every start and every seek.
+    fn restart_auto_gain(&mut self) {
+        self.autogain = autogain::AutoGain::new(self.sample_rate, self.values[P_AUTO_GAIN] >= 0.5);
+    }
+
     fn total_latency(&self) -> usize {
         self.sections.iter().map(|s| s.module.latency()).sum()
     }
@@ -660,6 +668,9 @@ impl Plugin for OpenDynamics {
         self.pre_delay[0].clear();
         self.pre_delay[1].clear();
         self.gain = self.gain_target;
+        if self.offline {
+            self.restart_auto_gain();
+        }
     }
 
     fn set_param(&mut self, id: &str, value: f32) -> bool {
@@ -714,6 +725,10 @@ impl Plugin for OpenDynamics {
     }
 
     fn set_offline(&mut self, offline: bool) {
+        if offline && !self.offline {
+            self.restart_auto_gain();
+        }
+        self.offline = offline;
         for s in &mut self.sections {
             s.module.set_offline(offline);
         }
