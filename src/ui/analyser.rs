@@ -5,10 +5,23 @@
 
 use std::f32::consts::PI;
 
-/// In-place radix-2 FFT of `re` + i`im` (length a power of two).
-pub fn fft(re: &mut [f32], im: &mut [f32]) {
+/// The twiddle factors of an `n`-point FFT as (sin, cos) of `-2π k / len`: the factor for `k` in
+/// the stage of length `len` is entry `len / 2 - 1 + k`. Built once per size, not per butterfly.
+pub fn twiddles(n: usize) -> Vec<(f32, f32)> {
+    let mut t = Vec::with_capacity(n.saturating_sub(1));
+    let mut len = 2;
+    while len <= n {
+        let step = -2.0 * PI / len as f32;
+        t.extend((0..len / 2).map(|k| (step * k as f32).sin_cos()));
+        len <<= 1;
+    }
+    t
+}
+
+/// In-place radix-2 FFT of `re` + i`im` (length a power of two), with `twiddles(re.len())`.
+pub fn fft(re: &mut [f32], im: &mut [f32], twiddle: &[(f32, f32)]) {
     let n = re.len();
-    debug_assert!(n.is_power_of_two() && im.len() == n);
+    debug_assert!(n.is_power_of_two() && im.len() == n && twiddle.len() + 1 == n.max(1));
     let mut j = 0;
     for i in 1..n {
         let mut bit = n >> 1;
@@ -24,10 +37,9 @@ pub fn fft(re: &mut [f32], im: &mut [f32]) {
     }
     let mut len = 2;
     while len <= n {
-        let step = -2.0 * PI / len as f32;
         for start in (0..n).step_by(len) {
             for k in 0..len / 2 {
-                let (s, c) = (step * k as f32).sin_cos();
+                let (s, c) = twiddle[len / 2 - 1 + k];
                 let (a, b) = (start + k, start + k + len / 2);
                 let (tr, ti) = (re[b] * c - im[b] * s, re[b] * s + im[b] * c);
                 re[b] = re[a] - tr;
@@ -50,6 +62,7 @@ pub struct Spectrum {
     window: Vec<f32>,
     re: Vec<f32>,
     im: Vec<f32>,
+    twiddle: Vec<(f32, f32)>,
     smooth: f32,
     decay_db_s: f32,
 }
@@ -60,7 +73,8 @@ impl Spectrum {
     pub fn new(size: usize, bands: usize, lo: f32, hi: f32) -> Self {
         let size = size.next_power_of_two();
         let window = (0..size).map(|i| 0.5 - 0.5 * (2.0 * PI * i as f32 / size as f32).cos()).collect();
-        Self { lo, hi, db: vec![SPECTRUM_FLOOR; bands], window, re: vec![0.0; size], im: vec![0.0; size], smooth: 6.0, decay_db_s: 40.0 }
+        let twiddle = twiddles(size);
+        Self { lo, hi, db: vec![SPECTRUM_FLOOR; bands], window, re: vec![0.0; size], im: vec![0.0; size], twiddle, smooth: 6.0, decay_db_s: 40.0 }
     }
 
     /// No peak hold: every update reads the newest window as it is (for comparing two spectra).
@@ -93,7 +107,7 @@ impl Spectrum {
             self.re[i] = s * self.window[i];
             self.im[i] = 0.0;
         }
-        fft(&mut self.re, &mut self.im);
+        fft(&mut self.re, &mut self.im, &self.twiddle);
         // Power per bin, scaled so a full-scale sine reads 0 dB (Hann has gain 0.5).
         let norm = 16.0 / (size as f32 * size as f32);
         let half = size / 2;
@@ -134,5 +148,85 @@ mod tests {
         assert!(peak > -2.0 && peak < 1.0, "peak {peak} dB");
         let far = s.db[s.db.len() - 5];
         assert!(far < -60.0, "far band {far}");
+    }
+
+    /// The pre-change FFT, with `sin_cos` inside each butterfly: the reference for the cached one.
+    fn fft_per_butterfly(re: &mut [f32], im: &mut [f32]) {
+        let n = re.len();
+        let mut j = 0;
+        for i in 1..n {
+            let mut bit = n >> 1;
+            while j & bit != 0 {
+                j ^= bit;
+                bit >>= 1;
+            }
+            j |= bit;
+            if i < j {
+                re.swap(i, j);
+                im.swap(i, j);
+            }
+        }
+        let mut len = 2;
+        while len <= n {
+            let step = -2.0 * PI / len as f32;
+            for start in (0..n).step_by(len) {
+                for k in 0..len / 2 {
+                    let (s, c) = (step * k as f32).sin_cos();
+                    let (a, b) = (start + k, start + k + len / 2);
+                    let (tr, ti) = (re[b] * c - im[b] * s, re[b] * s + im[b] * c);
+                    re[b] = re[a] - tr;
+                    im[b] = im[a] - ti;
+                    re[a] += tr;
+                    im[a] += ti;
+                }
+            }
+            len <<= 1;
+        }
+    }
+
+    /// The cached factors give the same spectrum bit for bit, so the pictures do not change.
+    /// (Comparing table entries with a copied loop does not work: the same `sin_cos` can compile
+    /// to different bits at two call sites.)
+    #[test]
+    fn cached_twiddles_give_the_same_fft_bit_for_bit() {
+        let mut seed = 12345u32;
+        for n in [4096usize, 8192] {
+            let mut rnd = || {
+                seed = seed.wrapping_mul(1664525).wrapping_add(1013904223);
+                (seed >> 8) as f32 / 16777216.0 - 0.5
+            };
+            let (re0, im0): (Vec<f32>, Vec<f32>) = (0..n).map(|_| (rnd(), rnd())).unzip();
+            let (mut a_re, mut a_im) = (re0.clone(), im0.clone());
+            fft_per_butterfly(&mut a_re, &mut a_im);
+            let (mut b_re, mut b_im) = (re0, im0);
+            fft(&mut b_re, &mut b_im, &twiddles(n));
+            let same = |x: &[f32], y: &[f32]| x.iter().zip(y).all(|(a, b)| a.to_bits() == b.to_bits());
+            assert!(same(&a_re, &b_re) && same(&a_im, &b_im), "n {n}");
+        }
+    }
+
+    /// One `update` at the sizes the pages use: the lane (4096 samples, 24 bands) and the 3D
+    /// terrain (8192, 96 bands). Least and median of 200 updates, wall time.
+    /// `cargo test --release --lib update_cost -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn update_cost() {
+        let sr = 48_000.0;
+        for (size, bands) in [(4096, 24), (8192, 96)] {
+            let x: Vec<f32> = (0..size).map(|i| (2.0 * PI * 1000.0 * i as f32 / sr).sin()).collect();
+            let mut s = Spectrum::new(size, bands, 20.0, 20_000.0).instant();
+            for _ in 0..20 {
+                s.update(&x, Some(&x), sr, 1.0 / 30.0);
+            }
+            let mut ms: Vec<f64> = (0..200)
+                .map(|_| {
+                    let t0 = std::time::Instant::now();
+                    s.update(&x, Some(&x), sr, 1.0 / 30.0);
+                    t0.elapsed().as_secs_f64() * 1e3
+                })
+                .collect();
+            ms.sort_by(f64::total_cmp);
+            println!("size {size} bands {bands}: update least {:.3} ms, median {:.3} ms", ms[0], ms[ms.len() / 2]);
+        }
     }
 }
