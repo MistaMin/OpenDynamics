@@ -810,15 +810,17 @@ fn columns(s: &mut Scene, upper: &[Point], lower: Option<&[Point]>, base_y: f32,
     // wider on each side, so one rectangle per column would cost three times the area.
     for (n, chunk) in spans.chunks(8).enumerate() {
         let col0 = first + 8 * n as i64;
-        let top = (chunk.iter().fold(f32::MIN, |m, c| m.max(c.0)) * k).ceil() / k;
-        let bottom = (chunk.iter().fold(f32::MAX, |m, c| m.min(c.1)) * k).floor() / k;
+        // Whole device rows, and the height taken in them: a difference of two rounded logical
+        // edges misses the toolkit's whole-pixel path at 1.5x.
+        let (top_px, bottom_px) = ((chunk.iter().fold(f32::MIN, |m, c| m.max(c.0)) * k).ceil(), (chunk.iter().fold(f32::MAX, |m, c| m.min(c.1)) * k).floor());
+        let (top, bottom) = (top_px / k, bottom_px / k);
         if bottom - top < 2.0 / k {
             for (m, &(t, b)) in chunk.iter().enumerate() {
                 rect(s, col0 + m as i64, 1, t, b);
             }
             continue;
         }
-        rect(s, col0, chunk.len(), top, bottom);
+        s.fill_rect(Rect::new(col0 as f32 / k, top, chunk.len() as f32 / k, (bottom_px - top_px) / k), c, c, true);
         for (m, &(t, b)) in chunk.iter().enumerate() {
             rect(s, col0 + m as i64, 1, t, top);
             rect(s, col0 + m as i64, 1, bottom, b);
