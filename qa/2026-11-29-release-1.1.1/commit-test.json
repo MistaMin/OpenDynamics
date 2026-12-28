@@ -1,0 +1,93 @@
+{
+  "tier": "full",
+  "commit": {
+    "commit": "78e9622984993f27b023ce0ff4ccbc45aeeda53f",
+    "subject": "Build on OpenPluginSDK 247999b",
+    "worktree": "/Volumes/Developer/OpenGrid/.openplugin-commit-78e96229-q7vqv6e8",
+    "linked": []
+  },
+  "results": [
+    {
+      "id": "T-LINT",
+      "command": "{python} {plugin}/scripts/rt_lint.py .",
+      "rules": [
+        "RT-1",
+        "RT-2",
+        "RT-3",
+        "RT-4"
+      ],
+      "kit": [],
+      "broken": [],
+      "excerpt": [],
+      "log": "/Volumes/Developer/OpenGrid/OpenDynamics/target/openplugin-dev/logs/78e962298499-T-LINT.log",
+      "seconds": 0.2,
+      "status": "pass"
+    },
+    {
+      "id": "T-CLIPPY",
+      "command": "cargo clippy --all-targets -- -D warnings",
+      "rules": [
+        "PR-5"
+      ],
+      "kit": [],
+      "broken": [],
+      "excerpt": [],
+      "log": "/Volumes/Developer/OpenGrid/OpenDynamics/target/openplugin-dev/logs/78e962298499-T-CLIPPY.log",
+      "seconds": 4.2,
+      "status": "pass"
+    },
+    {
+      "id": "T-TEST",
+      "command": "cargo test --release",
+      "rules": [
+        "TS-1",
+        "ST-9"
+      ],
+      "kit": [],
+      "broken": [],
+      "excerpt": [],
+      "log": "/Volumes/Developer/OpenGrid/OpenDynamics/target/openplugin-dev/logs/78e962298499-T-TEST.log",
+      "seconds": 45.8,
+      "status": "pass"
+    },
+    {
+      "id": "T-SOAK",
+      "command": "cargo test --release --test soak -- --ignored soak_",
+      "rules": [
+        "TS-2"
+      ],
+      "kit": [],
+      "broken": [],
+      "excerpt": [],
+      "log": "/Volumes/Developer/OpenGrid/OpenDynamics/target/openplugin-dev/logs/78e962298499-T-SOAK.log",
+      "seconds": 35.7,
+      "status": "pass"
+    },
+    {
+      "id": "T-FUZZ",
+      "command": "cargo test --release --test soak -- --ignored fuzz_",
+      "rules": [
+        "TS-3"
+      ],
+      "kit": [],
+      "broken": [],
+      "excerpt": [],
+      "log": "/Volumes/Developer/OpenGrid/OpenDynamics/target/openplugin-dev/logs/78e962298499-T-FUZZ.log",
+      "seconds": 3.1,
+      "status": "pass"
+    },
+    {
+      "id": "T-BENCH",
+      "command": "cargo run --release --example bench -- --baseline bench/baseline.json",
+      "rules": [
+        "PF-5"
+      ],
+      "kit": [],
+      "broken": [],
+      "excerpt": [],
+      "log": "/Volumes/Developer/OpenGrid/OpenDynamics/target/openplugin-dev/logs/78e962298499-T-BENCH.log",
+      "seconds": 7.3,
+      "status": "pass"
+    }
+  ]
+}
