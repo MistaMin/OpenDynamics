@@ -1641,6 +1641,107 @@ mod tests {
         }
     }
 
+    /// This thread's CPU time in ms. Wall time on a loaded machine counts other programs' work,
+    /// so the benchmark times the CPU it used (macOS and Linux); elsewhere, wall time.
+    #[cfg(unix)]
+    fn cpu_ms() -> f64 {
+        #[repr(C)]
+        struct Timespec {
+            sec: i64,
+            nsec: i64,
+        }
+        extern "C" {
+            fn clock_gettime(clock: i32, ts: *mut Timespec) -> i32;
+        }
+        // CLOCK_THREAD_CPUTIME_ID: 16 on macOS, 3 on Linux.
+        let clock = if cfg!(target_os = "macos") { 16 } else { 3 };
+        let mut ts = Timespec { sec: 0, nsec: 0 };
+        // SAFETY: `ts` is a valid, writable Timespec; clock_gettime only writes into it.
+        let rc = unsafe { clock_gettime(clock, &mut ts) };
+        assert_eq!(rc, 0, "clock_gettime");
+        ts.sec as f64 * 1e3 + ts.nsec as f64 * 1e-6
+    }
+
+    #[cfg(not(unix))]
+    fn cpu_ms() -> f64 {
+        static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+        START.get_or_init(std::time::Instant::now).elapsed().as_secs_f64() * 1000.0
+    }
+
+    /// Frame cost of the 3D view at 1x, 1.5x and 2x, per tab, with live signal: 60 editor ticks
+    /// (20 new terrain rows, each one redraws the terrain), timing `tick` and `render`. Prints
+    /// the median `render` of a frame that drew a row and of the others, the median `tick`, and
+    /// the CPU work per second: the sums of `render` and `tick` over the 60 ticks, halved. Compare
+    /// two builds run side by side.
+    /// `cargo test --release --lib view3d_frame_cost -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn view3d_frame_cost() {
+        let mut seed = 3u32;
+        let mut noise = move || {
+            seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            0.3 * ((seed >> 8) as f32 / (1u32 << 24) as f32 - 0.5)
+        };
+        let median = |v: &[f64]| {
+            let mut s = v.to_vec();
+            s.sort_by(f64::total_cmp);
+            if s.is_empty() { 0.0 } else { (s[(s.len() - 1) / 2] + s[s.len() / 2]) * 0.5 }
+        };
+        for scale in [1.0f32, 1.5, 2.0] {
+            for tab in 0..SECTIONS {
+                let shared = Arc::new(Shared::default());
+                let mut e = DynEditor::new(EditorHost::detached());
+                e.bind(Some(shared.clone() as EditorState));
+                e.param_changed(LAYOUT[tab].on, 1.0);
+                e.param_changed(P_AUTO_GAIN, 1.0);
+                e.select(tab);
+                e.set_view3d(true);
+                // One editor tick's input from the host: levels, taps (noise through a gain).
+                let mut feed = |f: usize| {
+                    let g = -6.0 - 6.0 * (f as f32 * 0.4).sin();
+                    for i in 0..SECTIONS {
+                        shared.section(i, [g, g * 0.9], [-20.0 + g, -22.0 + g], true);
+                    }
+                    shared.peaks([0.5, 0.4], [0.3, 0.25]);
+                    shared.set_auto_gain(-3.0 + 0.1 * f as f32);
+                    let pre: Vec<f32> = (0..1600).map(|_| noise()).collect();
+                    let post: Vec<f32> = pre.iter().map(|v| v * 10f32.powf(g / 20.0)).collect();
+                    shared.push_taps([&pre, &pre], [&post, &post]);
+                };
+                // Four seconds first, so the terrain is full and a full view is timed.
+                for f in 0..120 {
+                    feed(f);
+                    e.tick(1.0 / 30.0);
+                }
+                let _ = e.render(scale);
+                let (mut rows, mut other, mut ticks) = (Vec::new(), Vec::new(), Vec::new());
+                for f in 120..180 {
+                    feed(f);
+                    let written = e.terrain.written;
+                    let t0 = cpu_ms();
+                    e.tick(1.0 / 30.0);
+                    ticks.push(cpu_ms() - t0);
+                    let new_row = e.terrain.written != written;
+                    let t0 = cpu_ms();
+                    let _ = e.render(scale);
+                    let ms = cpu_ms() - t0;
+                    if new_row { rows.push(ms) } else { other.push(ms) }
+                }
+                // The 60 ticks are two seconds of host time: milliseconds of work per second.
+                let sum = |v: &[f64]| v.iter().sum::<f64>();
+                let per_second = (sum(&rows) + sum(&other) + sum(&ticks)) / 2.0;
+                println!(
+                    "{scale:.1}x {:16} new row {:7.2} ms ({} rows), other {:6.2} ms, tick {:6.3} ms: {per_second:7.1} ms CPU per second",
+                    LAYOUT[tab].label,
+                    median(&rows),
+                    rows.len(),
+                    median(&other),
+                    median(&ticks)
+                );
+            }
+        }
+    }
+
     /// Which live-layer commands cost the most at 2x (profiling aid). Run with `--ignored`.
     #[test]
     #[ignore]
@@ -1760,7 +1861,7 @@ mod tests {
                     out.extend_from_slice(&[(px >> 16) as u8, (px >> 8) as u8, *px as u8]);
                 }
                 let state = if v3 { "-3d".to_string() } else { panel.map_or(String::new(), |p| format!("-{}", panel_name(tab, p).to_lowercase())) };
-                std::fs::write(format!("{dir}/{}{state}-{}-{scale:.0}x.ppm", LAYOUT[tab].key, th.name()), out).expect("write");
+                std::fs::write(format!("{dir}/{}{state}-{}-{scale}x.ppm", LAYOUT[tab].key, th.name()), out).expect("write");
             }
         }
     }
