@@ -1,0 +1,45 @@
+{
+  "logFormatVersion": 1,
+  "jobId": "5d6e85ae-60f9-48ba-868e-4a6fe4f5341f",
+  "status": "Invalid",
+  "statusSummary": "Archive contains critical validation errors",
+  "statusCode": 4000,
+  "archiveFilename": "OpenDynamics-1.1.0-macos.pkg",
+  "uploadDate": "2026-11-27T13:50:46.857Z",
+  "sha256": "a4ec0f3d6bbf65f0b3e11909e30ffe9d89e42c9d3de72ec31b98b1317e6e0db1",
+  "ticketContents": null,
+  "issues": [
+    {
+      "severity": "error",
+      "code": null,
+      "path": "OpenDynamics-1.1.0-macos.pkg/OpenDynamics-clap.pkg Contents/Payload/Library/Audio/Plug-Ins/CLAP/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib",
+      "message": "The binary is not signed with a valid Developer ID certificate.",
+      "docUrl": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/resolving_common_notarization_issues#3087721",
+      "architecture": "x86_64"
+    },
+    {
+      "severity": "error",
+      "code": null,
+      "path": "OpenDynamics-1.1.0-macos.pkg/OpenDynamics-clap.pkg Contents/Payload/Library/Audio/Plug-Ins/CLAP/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib",
+      "message": "The signature does not include a secure timestamp.",
+      "docUrl": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/resolving_common_notarization_issues#3087733",
+      "architecture": "x86_64"
+    },
+    {
+      "severity": "error",
+      "code": null,
+      "path": "OpenDynamics-1.1.0-macos.pkg/OpenDynamics-clap.pkg Contents/Payload/Library/Audio/Plug-Ins/CLAP/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib",
+      "message": "The binary is not signed with a valid Developer ID certificate.",
+      "docUrl": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/resolving_common_notarization_issues#3087721",
+      "architecture": "arm64"
+    },
+    {
+      "severity": "error",
+      "code": null,
+      "path": "OpenDynamics-1.1.0-macos.pkg/OpenDynamics-clap.pkg Contents/Payload/Library/Audio/Plug-Ins/CLAP/OpenDynamics.clap/Contents/Resources/libOpenPluginARA.dylib",
+      "message": "The signature does not include a secure timestamp.",
+      "docUrl": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/resolving_common_notarization_issues#3087733",
+      "architecture": "arm64"
+    }
+  ]
+}

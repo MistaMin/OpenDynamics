@@ -1,0 +1,5 @@
+auval exit 0: 1 succeeded, 2 WARNING lines, input buses:  Default Bus Count:2 (load 26.79)
+pluginval VST3 exit 0: 1 SUCCESS (load 51.04)
+pluginval AU exit 0: 1 SUCCESS (load 49.00)
+clap-validator exit 0: 44 tests run, 34 passed, 0 failed, 0 warnings, 10 skipped (load 49.00)
+AAX Validator exit 2:  PASS (load 49.00)
