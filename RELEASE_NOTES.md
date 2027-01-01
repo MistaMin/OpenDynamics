@@ -18,9 +18,10 @@ in one plugin, each a pure gain stage with an exact static curve.
 - **ARA:** a clip whose file has another sample rate than the session plays, where it was silent.
 - **Spectrum displays:** sound that is only in the stereo sides is shown, where it was missing.
 - **macOS editor:** it opens in its own colours, where it opened too dark.
+- **LV2 editor in REAPER:** its meters and displays move, where they stood still.
 - **Windows and Linux editors:** the right size on scaled displays, and highlights and tooltips that clear.
 - The full list is in `CHANGELOG.md`. Parameters and saved sessions are the same as in 1.1.1; sessions from 1.1.1, 1.1.0
-  and 1.0.0 Beta open with their settings. Built against OpenPluginSDK b42a9f0.
+  and 1.0.0 Beta open with their settings. Built against OpenPluginSDK 6322633.
 
 ## Formats and requirements
 

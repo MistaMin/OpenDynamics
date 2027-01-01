@@ -22,9 +22,9 @@
   until something in it was drawn again.
 - Windows: the editor keeps its size when it moves to a display with another scale, and a tooltip hides when the wheel or
   a key changes the value.
-- Linux: the editor opens at the right size on high-resolution screens, following the host's scale. The LV2 editor shows
-  its meters in REAPER.
-- Builds against OpenPluginSDK b42a9f0. Parameters and saved state are unchanged.
+- Linux: the editor opens at the right size on high-resolution screens, following the host's scale.
+- LV2: the editor shows its meters in REAPER, which gives the engine handle only to an editor that requires it.
+- Builds against OpenPluginSDK 6322633. Parameters and saved state are unchanged.
 - With Auto Gain on, every export starts the same. A second CLAP export began with the gain learned in the first or in
   playback. Playback keeps what Auto Gain has learned.
 - VST3: an offline render starts on the session's settings, and no unprocessed input gets into it.
