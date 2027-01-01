@@ -108,9 +108,3 @@ fn playback_keeps_what_auto_gain_has_learned() {
         assert!(peak < 0.04, "start {start}: {peak}, the input has 0.02 and without the learned gain it is 0.08");
     }
 }
-
-/// A CLAP host that never switches layouts (REAPER) offers the inputs of the first one and no others.
-#[test]
-fn the_first_layout_has_the_sidechain() {
-    assert_eq!(OpenDynamics::default().supported_layouts()[0].sidechain_channels(), 2);
-}

@@ -20,7 +20,7 @@ in one plugin, each a pure gain stage with an exact static curve.
 - **Spectrum displays:** sound that is only in the stereo sides is shown, where it was missing.
 - **Windows and Linux editors:** the right size on scaled displays, and highlights and tooltips that clear.
 - The full list is in `CHANGELOG.md`. Parameters and saved sessions are the same as in 1.1.1; sessions from 1.1.1, 1.1.0
-  and 1.0.0 Beta open with their settings. Built against OpenPluginSDK f97d37a.
+  and 1.0.0 Beta open with their settings. Built against OpenPluginSDK 729bc5f.
 
 ## Formats and requirements
 
