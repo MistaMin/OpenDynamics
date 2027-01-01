@@ -5,10 +5,9 @@ in one plugin, each a pure gain stage with an exact static curve.
 
 ## What is new
 
-- **CLAP with a sidechain:** the external key has its input from the start, also in hosts that never ask a plugin for
-  another input layout (REAPER). A CLAP session with a key set to External used the section's own input until now. It
-  listens to the sidechain now, and hears silence while nothing is connected, as the VST3 does: set such a key to Internal
-  to keep the old sound.
+- **CLAP with a sidechain:** the external key has its input from the start, also in REAPER, which had none. Until now a
+  session with a key set to External used the section's own input there. It listens to the sidechain now, and hears
+  silence while nothing is connected, as the VST3 does: set such a key to Internal to keep the old sound.
 - **External key in step:** the Gate, the Compressor and the De-Expander react to the key at the right moment. They
   reacted 4 to 8 ms early at the defaults, by the delay of the sections before them. Sessions that use an external key
   with look-ahead on can sound different for that reason; the internal key is unchanged.
@@ -18,9 +17,10 @@ in one plugin, each a pure gain stage with an exact static curve.
 - **Auto Gain:** every export starts the same. A second CLAP export began with the gain learned in the first.
 - **ARA:** a clip whose file has another sample rate than the session plays, where it was silent.
 - **Spectrum displays:** sound that is only in the stereo sides is shown, where it was missing.
+- **macOS editor:** it opens in its own colours, where it opened too dark.
 - **Windows and Linux editors:** the right size on scaled displays, and highlights and tooltips that clear.
 - The full list is in `CHANGELOG.md`. Parameters and saved sessions are the same as in 1.1.1; sessions from 1.1.1, 1.1.0
-  and 1.0.0 Beta open with their settings. Built against OpenPluginSDK 729bc5f.
+  and 1.0.0 Beta open with their settings. Built against OpenPluginSDK b42a9f0.
 
 ## Formats and requirements
 

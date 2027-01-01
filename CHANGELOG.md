@@ -2,10 +2,9 @@
 
 ## 1.1.2 (unreleased)
 
-- CLAP: the sidechain input is there from the start, so a host that never asks for another input layout (REAPER) offers
-  it for the external key. A CLAP session with a key set to External used the section's own input until now; it listens
-  to the sidechain now, and hears silence while nothing is connected, as the VST3 does. Set such a key to Internal to keep
-  the old sound.
+- CLAP: the sidechain input for the external key is there from the start, also in REAPER, which had none. Until now a
+  session with a key set to External used the section's own input there; it listens to the sidechain now, and hears
+  silence while nothing is connected, as the VST3 does. Set such a key to Internal to keep the old sound.
 - External key: the Gate, the Compressor and the De-Expander react in step with the key. They reacted early, by the delay
   of the sections before them (4 to 8 ms at the defaults, nothing with Zero Latency on). The internal key is unchanged.
 - VST3, CLAP and Audio Unit: a render that starts the moment a session opens (a render queue, the command line) is in time
@@ -19,11 +18,13 @@
   could run on the previous value.
 - ARA: a clip whose file has another sample rate than the session plays, where it was silent.
 - An offline render no longer lets a block through unprocessed when the host saves in a loop on a busy machine.
+- macOS: the editor opens in its own colours. It opened too dark and jumped to them within a second; the LV2 stayed dark
+  until something in it was drawn again.
 - Windows: the editor keeps its size when it moves to a display with another scale, and a tooltip hides when the wheel or
   a key changes the value.
 - Linux: the editor opens at the right size on high-resolution screens, following the host's scale. The LV2 editor shows
   its meters in REAPER.
-- Builds against OpenPluginSDK 729bc5f. Parameters and saved state are unchanged.
+- Builds against OpenPluginSDK b42a9f0. Parameters and saved state are unchanged.
 - With Auto Gain on, every export starts the same. A second CLAP export began with the gain learned in the first or in
   playback. Playback keeps what Auto Gain has learned.
 - VST3: an offline render starts on the session's settings, and no unprocessed input gets into it.
