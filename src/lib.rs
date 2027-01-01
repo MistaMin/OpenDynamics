@@ -17,7 +17,8 @@
 //! jump when one is switched; On/Off crossfades over 10 ms so a switch never clicks.
 //!
 //! Zero Latency (global): every look-ahead drops out and the plugin reports 0 samples. The
-//! output dips to silence for 5 ms around the switch, since the delays change length.
+//! output dips to silence for 5 ms around the switch, since the delays change length, and stays
+//! silent until they are full.
 //!
 //! Auto Gain (global, see `autogain`): the output is matched to the input's loudness, after
 //! the meters. A listening aid: off when printing.
@@ -221,10 +222,13 @@ pub static INFO: LazyLock<PluginInfo> = LazyLock::new(|| {
         .with_editor(true)
 });
 
+/// A CLAP host selects one by its place here, and may save that number. REAPER 7.79 always selects 0, so 0 has the
+/// sidechain. 1 and 2 are what they were in 1.1.1, which is why the stereo sidechain is there twice.
 static LAYOUTS: &[IoConfig] = &[
-    IoConfig::STEREO,
+    IoConfig { input: SpeakerLayout::Stereo, output: SpeakerLayout::Stereo, sidechain: Some(SpeakerLayout::Stereo) },
     IoConfig { input: SpeakerLayout::Stereo, output: SpeakerLayout::Stereo, sidechain: Some(SpeakerLayout::Stereo) },
     IoConfig { input: SpeakerLayout::Stereo, output: SpeakerLayout::Stereo, sidechain: Some(SpeakerLayout::Mono) },
+    IoConfig::STEREO,
 ];
 
 /// The most latency any setting can add, ms: three 10 ms look-aheads plus the decompressor's
@@ -308,6 +312,8 @@ pub struct OpenDynamics {
     /// Output gain for the switch: 1 normally, 0 at the moment the modules change.
     dip: f32,
     dip_step: f32,
+    /// Samples the output stays silent after a Zero Latency switch, until the new delays are full.
+    wait: usize,
     autogain: autogain::AutoGain,
     offline: bool,
     /// Delta as asked and how far it is faded in (0..1, a 50 ms glide so it never clicks).
@@ -408,6 +414,7 @@ impl Default for OpenDynamics {
             zero: false,
             dip: 1.0,
             dip_step: 1.0,
+            wait: 0,
             autogain: autogain::AutoGain::new(48_000.0, false),
             offline: false,
             delta: false,
@@ -444,8 +451,8 @@ impl OpenDynamics {
         let n = left.len();
         if self.dip <= 0.0 && self.zero != self.zero_want {
             self.apply_zero_latency();
+            self.wait = self.total_latency();
         }
-        self.autogain.feed_raw(left, right);
         let mut peak_in = [0.0f32; 2];
         for i in 0..n {
             for c in 0..2 {
@@ -537,12 +544,17 @@ impl OpenDynamics {
         let out = db_to_gain(self.values[P_OUTPUT]);
         let dip_to = if self.zero == self.zero_want { 1.0 } else { 0.0 };
         for i in 0..n {
-            if self.dip != dip_to {
+            if self.wait > 0 {
+                self.wait -= 1;
+            } else if self.dip != dip_to {
                 self.dip = if self.dip < dip_to { (self.dip + self.dip_step).min(1.0) } else { (self.dip - self.dip_step).max(0.0) };
             }
             let g = out * self.dip;
             left[i] *= g;
             right[i] *= g;
+            // Delta takes this copy of the input off the output, so it gets the same gain at every sample.
+            self.pre[0][i] *= g;
+            self.pre[1][i] *= g;
             peak_out[0] = peak_out[0].max(left[i].abs());
             peak_out[1] = peak_out[1].max(right[i].abs());
         }
@@ -555,12 +567,17 @@ impl OpenDynamics {
                 if self.delta_mix != delta_to {
                     self.delta_mix = if self.delta_mix < delta_to { (self.delta_mix + self.delta_step).min(1.0) } else { (self.delta_mix - self.delta_step).max(0.0) };
                 }
-                // The input copy is the same level as the sections saw, so scale it like the output.
-                let m = self.delta_mix * out * self.dip;
-                left[i] -= m * self.pre[0][i];
-                right[i] -= m * self.pre[1][i];
+                left[i] -= self.delta_mix * self.pre[0][i];
+                right[i] -= self.delta_mix * self.pre[1][i];
             }
         }
+        // Auto Gain compares both sides of the same moment: this copy is in step with the output. The input itself is ahead
+        // by the latency, and that much of every sound after a silence would not count.
+        let raw = 1.0 / (self.gain[0] * out);
+        for v in self.pre.iter_mut().flat_map(|p| &mut p[..n]) {
+            *v *= raw;
+        }
+        self.autogain.feed_raw(&self.pre[0][..n], &self.pre[1][..n]);
         self.autogain.apply(left, right);
         self.shared.set_auto_gain(self.autogain.gain_db());
         if learning {
@@ -620,13 +637,12 @@ impl OpenDynamics {
         }
     }
 
-    /// Switches every module to the asked Zero Latency mode and starts them clean (their
-    /// delays change length, so what they held no longer lines up).
+    /// Switches every module to the asked Zero Latency mode. Their gains stay, so the level does too; the
+    /// delays start empty (they change length, so what they held no longer lines up).
     fn apply_zero_latency(&mut self) {
         self.zero = self.zero_want;
         for s in &mut self.sections {
             s.module.set_zero_latency(self.zero);
-            s.module.reset();
             s.clear_delays();
         }
     }
@@ -678,6 +694,7 @@ impl Plugin for OpenDynamics {
             self.apply_zero_latency();
         }
         self.dip = 1.0;
+        self.wait = 0;
         self.autogain = autogain::AutoGain::new(self.sample_rate, self.values[P_AUTO_GAIN] >= 0.5);
         self.gain = self.gain_target;
         self.shared.set_sample_rate(self.sample_rate);
@@ -692,6 +709,13 @@ impl Plugin for OpenDynamics {
         self.pre_delay[0].clear();
         self.pre_delay[1].clear();
         self.gain = self.gain_target;
+        // Nothing plays here: a switch that is still on its way lands at once.
+        if self.zero != self.zero_want {
+            self.apply_zero_latency();
+        }
+        self.dip = 1.0;
+        self.wait = 0;
+        self.delta_mix = if self.delta { 1.0 } else { 0.0 };
         if self.offline {
             self.restart_auto_gain();
         }
@@ -1049,6 +1073,118 @@ mod tests {
         }
         assert_eq!(p.latency(), 0);
         assert!(worst < 0.02, "{worst}");
+    }
+
+    /// Delta with every section off is silence, also while Zero Latency switches, in any host block.
+    #[test]
+    fn delta_stays_silent_through_a_zero_latency_switch() {
+        for size in [64, 512, 4096] {
+            let mut p = OpenDynamics::default();
+            for l in LAYOUT.iter() {
+                p.set_param_index(l.on, 0.0);
+            }
+            p.set_param("delta", 1.0);
+            p.prepare(48_000.0, size, 2);
+            let mut worst = 0.0f32;
+            for b in 0..49_152 / size {
+                if b * size == 16_384 || b * size == 32_768 {
+                    p.set_param("zeroLatency", if b * size == 16_384 { 1.0 } else { 0.0 });
+                }
+                let mut l: Vec<f32> = (0..size).map(|i| ((b * size + i) as f32 * 0.031).sin() * 0.5).collect();
+                let mut r = l.clone();
+                block(&mut p, &mut l, &mut r);
+                worst = l.iter().fold(worst, |m, v| m.max(v.abs()));
+            }
+            assert_eq!(worst, 0.0, "blocks of {size}");
+        }
+    }
+
+    /// Zero Latency switches while a tone is held 30 dB down with a slow attack: no click, and the level stays (1.1.1
+    /// started every section again from no gain, and the tone came back that much too loud).
+    #[test]
+    fn zero_latency_switch_keeps_the_level() {
+        for zero in [0.0, 1.0] {
+            let mut p = OpenDynamics::default();
+            for (id, v) in [("comp.threshold", -40.0), ("comp.ratio", 10.0), ("comp.attack", 100.0), ("zeroLatency", 1.0 - zero)] {
+                assert!(p.set_param(id, v), "{id}");
+            }
+            p.prepare(48_000.0, 64, 2);
+            let (mut peak, mut step, mut prev) = ([0.0f32; 2], [0.0f32; 2], 0.0f32);
+            for b in 0..3_000 {
+                if b == 2_000 {
+                    p.set_param("zeroLatency", zero);
+                }
+                let mut l: Vec<f32> = (0..64).map(|i| ((b * 64 + i) as f32 * 0.13).sin() * 0.5).collect();
+                let mut r = l.clone();
+                block(&mut p, &mut l, &mut r);
+                for v in l {
+                    if b >= 1_000 {
+                        let after = usize::from(b >= 2_000);
+                        peak[after] = peak[after].max(v.abs());
+                        step[after] = step[after].max((v - prev).abs());
+                    }
+                    prev = v;
+                }
+            }
+            assert_eq!(p.latency() == 0, zero == 1.0);
+            assert!(peak[1] < peak[0] * 1.06 && step[1] < step[0] * 1.06, "zero latency {zero}: peak {peak:?}, step {step:?}");
+        }
+    }
+
+    /// VST3 sends a value of the first sample just before `reset`: Zero Latency and Delta then count from that sample.
+    #[test]
+    fn reset_lands_zero_latency_and_delta() {
+        let render = |late: bool| {
+            let mut p = OpenDynamics::default();
+            p.set_param("comp.threshold", -30.0);
+            if late {
+                p.prepare(48_000.0, 512, 2);
+            }
+            p.set_param("zeroLatency", 1.0);
+            p.set_param("delta", 1.0);
+            if late {
+                p.reset();
+            } else {
+                p.prepare(48_000.0, 512, 2);
+            }
+            let mut l: Vec<f32> = (0..512).map(|i| (i as f32 * 0.1).sin() * 0.5).collect();
+            let mut r = l.clone();
+            block(&mut p, &mut l, &mut r);
+            (p.latency(), l)
+        };
+        let (late, early) = (render(true), render(false));
+        assert!(late.0 == 0 && late.1.iter().any(|v| v.abs() > 0.01));
+        assert!(late == early, "not the sound of a plugin that had the values before `prepare`");
+    }
+
+    /// With every section off the sound is the same on both sides, so Auto Gain has nothing to do: not with short hits
+    /// and silence between them, and not when the sound comes back after a pause.
+    #[test]
+    fn auto_gain_leaves_an_unchanged_sound_alone() {
+        let hits = |t: f32| if t % 0.5 < 0.3 { 0.5 * (t % 0.5 * -200.0).exp() } else { 0.0 };
+        let pause = |t: f32| if (5.0..15.0).contains(&t) { 0.0 } else { 0.25 };
+        for (name, level) in [("hits", &hits as &dyn Fn(f32) -> f32), ("pause", &pause)] {
+            let mut p = OpenDynamics::default();
+            for l in LAYOUT.iter() {
+                p.set_param_index(l.on, 0.0);
+            }
+            p.set_param("autoGain", 1.0);
+            p.prepare(48_000.0, 64, 2);
+            let mut worst = 0.0f32;
+            for b in 0..15_000 {
+                let mut l: Vec<f32> = (b * 64..b * 64 + 64).map(|i| level(i as f32 / 48_000.0) * (i as f32 * 0.13).sin()).collect();
+                let mut r = l.clone();
+                block(&mut p, &mut l, &mut r);
+                worst = worst.max(p.autogain.gain_db().abs());
+            }
+            assert!(worst < 0.01, "{name}: {worst} dB");
+        }
+    }
+
+    /// The numbers a CLAP host may have saved (see [`LAYOUTS`]).
+    #[test]
+    fn layout_numbers_stay() {
+        assert_eq!(LAYOUTS.iter().map(|l| l.sidechain_channels()).collect::<Vec<_>>(), [2, 2, 1, 0]);
     }
 
     /// The spectrum's input copy lines up with the output: with every section off they match
