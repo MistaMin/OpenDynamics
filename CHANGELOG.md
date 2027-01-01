@@ -3,7 +3,9 @@
 ## 1.1.2 (unreleased)
 
 - CLAP: the sidechain input is there from the start, so a host that never asks for another input layout (REAPER) offers
-  it for the external key. With nothing connected the plugin works as before.
+  it for the external key. A CLAP session with a key set to External used the section's own input until now; it listens
+  to the sidechain now, and hears silence while nothing is connected, as the VST3 does. Set such a key to Internal to keep
+  the old sound.
 - External key: the Gate, the Compressor and the De-Expander react in step with the key. They reacted early, by the delay
   of the sections before them (4 to 8 ms at the defaults, nothing with Zero Latency on). The internal key is unchanged.
 - CLAP: a render that starts the moment a session opens (a render queue, the command line) is in time with any setting of

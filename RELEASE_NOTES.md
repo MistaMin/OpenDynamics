@@ -1,25 +1,33 @@
-# OpenDynamics 1.1.1
+# OpenDynamics 1.1.2
 
 OpenDynamics is a dynamics processor by OpenGrid: Decompressor, Gate / Expander, Compressor, De-Expander and Limiter
 in one plugin, each a pure gain stage with an exact static curve.
 
 ## What is new
 
-- Audio Unit: the sidechain input is there from the start, so a host that only reads the number of inputs (Logic)
-  offers it for the external key.
-- macOS editor: a control's highlight clears when the pointer leaves the window.
-- Built against OpenPluginSDK 247999b. The sound, the parameters and saved sessions are the same as in 1.1.0; sessions
-  from 1.1.0 and 1.0.0 Beta open with their settings.
-- For what 1.1.0 added (Auto Loudness, ARA 2, clip drag and drop), see the
-  [1.1.0 release](https://github.com/MistaMin/OpenDynamics/releases/tag/v1.1.0) and `CHANGELOG.md`.
+- **CLAP with a sidechain:** the external key has its input from the start, also in hosts that never ask a plugin for
+  another input layout (REAPER). A CLAP session with a key set to External used the section's own input until now. It
+  listens to the sidechain now, and hears silence while nothing is connected, as the VST3 does: set such a key to Internal
+  to keep the old sound.
+- **External key in step:** the Gate, the Compressor and the De-Expander react to the key at the right moment. They
+  reacted 4 to 8 ms early at the defaults, by the delay of the sections before them. Sessions that use an external key
+  with look-ahead on can sound different for that reason; the internal key is unchanged.
+- **Renders in time:** a render that starts the moment a session opens (a render queue, the command line) is in time in
+  the CLAP and the VST3 with any setting of Zero Latency and Look-Ahead, and starts on the session's own settings.
+- **Auto Gain:** every export starts the same. A second CLAP export began with the gain learned in the first.
+- **ARA:** a clip whose file has another sample rate than the session plays, where it was silent.
+- **Spectrum displays:** sound that is only in the stereo sides is shown, where it was missing.
+- **Windows and Linux editors:** the right size on scaled displays, and highlights and tooltips that clear.
+- The full list is in `CHANGELOG.md`. Parameters and saved sessions are the same as in 1.1.1; sessions from 1.1.1, 1.1.0
+  and 1.0.0 Beta open with their settings. Built against OpenPluginSDK f97d37a.
 
 ## Formats and requirements
 
 | Download | System | Formats |
 |---|---|---|
-| `OpenDynamics-1.1.1-macos.pkg` | macOS 11 or later, Apple silicon and Intel | VST3, Audio Unit, CLAP (each with ARA 2), LV2, AAX |
-| `OpenDynamics-1.1.1-windows-x64-setup.exe` | Windows 10 or later, x64 | VST3 (with ARA 2), CLAP, LV2 |
-| `OpenDynamics-1.1.1-linux-x86_64.tar.gz` | Linux x86_64 | VST3 (with ARA 2), CLAP, LV2 |
+| `OpenDynamics-1.1.2-macos.pkg` | macOS 11 or later, Apple silicon and Intel | VST3, Audio Unit, CLAP (each with ARA 2), LV2, AAX |
+| `OpenDynamics-1.1.2-windows-x64-setup.exe` | Windows 10 or later, x64 | VST3 (with ARA 2), CLAP, LV2 |
+| `OpenDynamics-1.1.2-linux-x86_64.tar.gz` | Linux x86_64 | VST3 (with ARA 2), CLAP, LV2 |
 
 No standalone app.
 
@@ -30,7 +38,7 @@ No standalone app.
   `/Library/Application Support/Avid/Audio/Plug-Ins`.
 - **Windows:** run the setup and choose the formats; they go to `Common Files\VST3`, `CLAP` and `LV2`. The installer is
   not code-signed, so SmartScreen may ask before it runs.
-- **Linux:** `sudo tar -xzf OpenDynamics-1.1.1-linux-x86_64.tar.gz -C /` installs to `/usr/lib/vst3`, `clap` and
+- **Linux:** `sudo tar -xzf OpenDynamics-1.1.2-linux-x86_64.tar.gz -C /` installs to `/usr/lib/vst3`, `clap` and
   `lv2`; or copy the bundles to `~/.vst3`, `~/.clap` and `~/.lv2`.
 
 ## Checks this release passed (macOS)
@@ -60,9 +68,9 @@ No standalone app.
 
 ## Files
 
-- `OpenDynamics-1.1.1-macos.pkg`, `OpenDynamics-1.1.1-windows-x64-setup.exe`,
-  `OpenDynamics-1.1.1-linux-x86_64.tar.gz`, each with a `.sha256` file
-- `OpenDynamics-1.1.1-User-Manual.pdf`
+- `OpenDynamics-1.1.2-macos.pkg`, `OpenDynamics-1.1.2-windows-x64-setup.exe`,
+  `OpenDynamics-1.1.2-linux-x86_64.tar.gz`, each with a `.sha256` file
+- `OpenDynamics-1.1.2-User-Manual.pdf`
 - `opengrid-manifest.json`
 
 Source: MIT. Official binaries: freeware under `BINARY_LICENSE.txt`. VST is a trademark of Steinberg Media Technologies
