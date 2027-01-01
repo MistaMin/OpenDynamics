@@ -10,7 +10,7 @@ on:
 
 env:
   # The revisions this build is made and tested with (as in scripts/build.sh).
-  OPENPLUGIN_SDK_REF: 1461b363e0dd6d16690b1566cc026bda49b611e3
+  OPENPLUGIN_SDK_REF: f97d37a3bde3b89961945b64b748cb82f272964b
   # Celemony's ARA SDK (Apache 2.0): ARA 2 in the VST3, and its TestHost for the ARA test step.
   ARA_SDK_REF: releases/2.3.0
   VST3_SDK_REF: v3.8.1_build_84

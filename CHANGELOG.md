@@ -1,8 +1,26 @@
 # Changelog
 
-## Unreleased
+## 1.1.2 (unreleased)
 
-- Builds against OpenPluginSDK 1461b36. Parameters and saved state are unchanged.
+- CLAP: the sidechain input is there from the start, so a host that never asks for another input layout (REAPER) offers
+  it for the external key. With nothing connected the plugin works as before.
+- External key: the Gate, the Compressor and the De-Expander react in step with the key. They reacted early, by the delay
+  of the sections before them (4 to 8 ms at the defaults, nothing with Zero Latency on). The internal key is unchanged.
+- CLAP: a render that starts the moment a session opens (a render queue, the command line) is in time with any setting of
+  Zero Latency and Look-Ahead. It was shifted by the difference from the defaults (10 ms with Zero Latency on).
+- Audio Unit, AAX and LV2: the first moment of playback or a render runs on the session's settings, where it could run on
+  the defaults.
+- Audio Unit: a change made before the host starts the audio is kept in the saved session.
+- AAX: the external key stays in step in host blocks over 2048 samples.
+- VST3: a value sent at the first sample of playback or a render is in place from that sample, where the first moments
+  could run on the previous value.
+- ARA: a clip whose file has another sample rate than the session plays, where it was silent.
+- An offline render no longer lets a block through unprocessed when the host saves in a loop on a busy machine.
+- Windows: the editor keeps its size when it moves to a display with another scale, and a tooltip hides when the wheel or
+  a key changes the value.
+- Linux: the editor opens at the right size on high-resolution screens, following the host's scale. The LV2 editor shows
+  its meters in REAPER.
+- Builds against OpenPluginSDK f97d37a. Parameters and saved state are unchanged.
 - With Auto Gain on, every export starts the same. A second CLAP export began with the gain learned in the first or in
   playback. Playback keeps what Auto Gain has learned.
 - VST3: an offline render starts on the session's settings, and no unprocessed input gets into it.
@@ -16,7 +34,7 @@
   missing from them, and sound in one channel read 6 dB low. Mono and centred sound reads as before, wide stereo sound reads
   higher (about 4 dB when the channels have nothing in common). The sound of the plugin is unchanged.
 
-## 1.1.1 (unreleased)
+## 1.1.1 (2026-11-29)
 
 - Audio Unit: the sidechain input is there from the start, so a host that only reads the number of inputs (Logic)
   offers it for the external key. With nothing connected the plugin works as before.
