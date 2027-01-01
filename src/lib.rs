@@ -242,9 +242,23 @@ struct Section {
     /// 0 = off, 1 = on; moves toward `on` one step per sample.
     fade: f32,
     dry: [Delay; 2],
+    /// External key, delayed by this section's latency, so the sections after it get it in step with their audio.
+    key: [Delay; 2],
 }
 
-/// A plain ring delay for the dry path of a section.
+impl Section {
+    fn delay_key(&mut self, key: &mut [Vec<f32>; 2], n: usize, lat: usize) {
+        for (line, k) in self.key.iter_mut().zip(key) {
+            k[..n].iter_mut().for_each(|v| *v = line.push(*v, lat));
+        }
+    }
+
+    fn clear_delays(&mut self) {
+        self.dry.iter_mut().chain(&mut self.key).for_each(Delay::clear);
+    }
+}
+
+/// A plain ring delay for the dry path and the external key of a section.
 #[derive(Default)]
 struct Delay {
     buf: Vec<f32>,
@@ -284,6 +298,7 @@ pub struct OpenDynamics {
     sample_rate: f32,
     max_block: usize,
     dry: [Vec<f32>; 2],
+    key: [Vec<f32>; 2],
     mono: Vec<f32>,
     view: [f32; 16],
     shared: Arc<Shared>,
@@ -374,7 +389,7 @@ impl Default for OpenDynamics {
     fn default() -> Self {
         log_panics();
         let values: Vec<f32> = INFO.params.iter().map(|p| p.default).collect();
-        let sections = modules().into_iter().map(|module| Section { module, on: false, fade: 0.0, dry: Default::default() }).collect();
+        let sections = modules().into_iter().map(|module| Section { module, on: false, fade: 0.0, dry: Default::default(), key: Default::default() }).collect();
         let mut p = Self {
             values: values.clone(),
             sections,
@@ -385,6 +400,7 @@ impl Default for OpenDynamics {
             sample_rate: 48_000.0,
             max_block: 0,
             dry: Default::default(),
+            key: Default::default(),
             mono: Vec::new(),
             view: [0.0; 16],
             shared: Arc::new(Shared::default()),
@@ -456,6 +472,11 @@ impl OpenDynamics {
             self.pre[0][i] = self.pre_delay[0].push(left[i], lat);
             self.pre[1][i] = self.pre_delay[1].push(right[i], lat);
         }
+        // The key starts in step with the audio; each section then delays it by its latency, as it delays the audio.
+        if let Some([kl, kr]) = key {
+            self.key[0][..n].copy_from_slice(kl);
+            self.key[1][..n].copy_from_slice(kr);
+        }
         let step = self.fade_step;
         for si in CHAIN {
             let s = &mut self.sections[si];
@@ -466,6 +487,9 @@ impl OpenDynamics {
                     left[i] = s.dry[0].push(left[i], lat);
                     right[i] = s.dry[1].push(right[i], lat);
                 }
+                if key.is_some() {
+                    s.delay_key(&mut self.key, n, lat);
+                }
                 self.shared.section(si, [0.0; 2], [-200.0; 2], false);
                 continue;
             }
@@ -475,9 +499,11 @@ impl OpenDynamics {
             }
             self.dry[0][..n].copy_from_slice(left);
             self.dry[1][..n].copy_from_slice(right);
-            match key {
-                Some([kl, kr]) => s.module.process_keyed(left, right, kl, kr),
-                None => s.module.process_keyed(left, right, &self.dry[0][..n], &self.dry[1][..n]),
+            if key.is_some() {
+                s.module.process_keyed(left, right, &self.key[0][..n], &self.key[1][..n]);
+                s.delay_key(&mut self.key, n, lat);
+            } else {
+                s.module.process_keyed(left, right, &self.dry[0][..n], &self.dry[1][..n]);
             }
             let target = if s.on { 1.0 } else { 0.0 };
             for i in 0..n {
@@ -601,8 +627,7 @@ impl OpenDynamics {
         for s in &mut self.sections {
             s.module.set_zero_latency(self.zero);
             s.module.reset();
-            s.dry[0].clear();
-            s.dry[1].clear();
+            s.clear_delays();
         }
     }
 
@@ -635,11 +660,11 @@ impl Plugin for OpenDynamics {
         let dry_len = (MAX_LATENCY_MS * 1e-3 * self.sample_rate).ceil() as usize + 2;
         for s in &mut self.sections {
             s.module.prepare(self.sample_rate, self.max_block);
-            s.dry[0].alloc(dry_len);
-            s.dry[1].alloc(dry_len);
+            s.dry.iter_mut().chain(&mut s.key).for_each(|d| d.alloc(dry_len));
             s.fade = if s.on { 1.0 } else { 0.0 };
         }
         self.dry = [vec![0.0; self.max_block], vec![0.0; self.max_block]];
+        self.key = [vec![0.0; self.max_block], vec![0.0; self.max_block]];
         self.pre = [vec![0.0; self.max_block], vec![0.0; self.max_block]];
         self.pre_delay[0].alloc(dry_len);
         self.pre_delay[1].alloc(dry_len);
@@ -661,8 +686,7 @@ impl Plugin for OpenDynamics {
     fn reset(&mut self) {
         for s in &mut self.sections {
             s.module.reset();
-            s.dry[0].clear();
-            s.dry[1].clear();
+            s.clear_delays();
             s.fade = if s.on { 1.0 } else { 0.0 };
         }
         self.pre_delay[0].clear();
@@ -1173,6 +1197,34 @@ mod tests {
             p.process_buses(&mut io, Some(&[&silent[..], &silent[..]]), 512);
         }
         assert!(!p.shared.key_present());
+    }
+
+    /// One section on at a time, the program as its key: External must equal Internal bit for bit. A section after
+    /// others gets its audio late by their latency, so its key has to come late by as much.
+    #[test]
+    fn external_key_is_in_step_with_each_sections_audio() {
+        let n = 4096;
+        let program: Vec<f32> = (0..n).map(|i| (i as f32 * 0.0654).sin() * if i < n / 2 { 0.01 } else { 0.5 }).collect();
+        for key in ["decomp", "gate", "comp", "deexp"] {
+            let run = |source: f32| {
+                let mut p = OpenDynamics::default();
+                for l in LAYOUT.iter() {
+                    p.set_param_index(l.on, f32::from(u8::from(l.key == key)));
+                }
+                p.set_param(&format!("{key}.threshold"), -20.0);
+                p.set_param(&format!("{key}.ratio"), 10.0);
+                p.set_param(&format!("{key}.keySource"), source);
+                p.prepare(48_000.0, 256, 2);
+                let mut out = Vec::with_capacity(n);
+                for chunk in program.chunks(256) {
+                    let (mut l, mut r) = (chunk.to_vec(), chunk.to_vec());
+                    p.process_buses(&mut [&mut l, &mut r], Some(&[chunk, chunk]), chunk.len());
+                    out.extend_from_slice(&l);
+                }
+                out
+            };
+            assert!(run(1.0) == run(0.0), "{key}: the external key is not in step with the section's audio");
+        }
     }
 
     /// Profile (wiki optimisation gate, step 1): each section alone and all together, 48 kHz,
