@@ -1,8 +1,8 @@
 # Release QA, 2027-01-01: OpenDynamics 1.1.2
 
-Source: 65db931 (version 1.1.2, OpenPluginSDK b42a9f0), branch `release-1.1.2`; later commits change text only. Built on the
+Source: f5c5c5d (version 1.1.2, OpenPluginSDK 6322633), branch `release-1.1.2`; later commits change text only. Built on the
 owner's Mac (Apple silicon, macOS 15): universal x86_64 + arm64, minimum 11.0, all five formats, signed ad hoc. Windows x64
-and Linux x86_64: GitHub Actions run 53125453870 on the same commit.
+and Linux x86_64: GitHub Actions run 53128792118 on the same commit.
 
 Signing, notarization, the installers and the checks of the signed bundles follow when the owner releases it.
 
@@ -11,15 +11,15 @@ Signing, notarization, the installers and the checks of the signed bundles follo
 - The CLAP starts with the layout that has the sidechain, and lists it before plain stereo, because REAPER selects the first
   one that fits the track (OpenPluginSDK). Every layout id keeps its meaning.
 - The external key is delayed by the sections before, as the sound is (3eee92c).
-- OpenPluginSDK 247999b -> 1461b36 (`qa/2026-12-28-sdk-1461b36`) -> b42a9f0, and the corrected spectrum
-  displays.
+- OpenPluginSDK 247999b -> 1461b36 (`qa/2026-12-28-sdk-1461b36`) -> 6322633, and the corrected spectrum displays.
+- The LV2's editor requires the engine, because REAPER gives it to no other; its meters and displays move (OpenPluginSDK).
 - No parameter, id or state format changed.
 
 ## Checks
 
 | Check | Result |
 |---|---|
-| Test list on 65db931: lint, clippy, tests, soak over 200 seeds, strict fuzz, bench | PASS, 6 of 6 |
+| Test list on f5c5c5d: lint, clippy, tests, soak over 200 seeds, strict fuzz, bench | PASS, 6 of 6 |
 | `cargo test --release --workspace` on macOS (Apple silicon), Windows x64, Linux x86_64 | 127 passed, 0 failed, 14 ignored on each |
 | ARA SDK TestHost, Windows x64 and Linux x86_64 | exit 0, 12 test cases, 0 violations on each |
 | Build: five formats, both slices, minos 11.0, version 1.1.2, signatures whole | PASS |
@@ -31,7 +31,8 @@ Signing, notarization, the installers and the checks of the signed bundles follo
 
 ## In REAPER, beside 1.1.1
 
-REAPER 7.80, hidden, no audio device, 48 kHz. 1.1.1 came from its installer. Which file was loaded was read from the process.
+REAPER 7.80, hidden, 48 kHz, no audio device (for the last two rows a silent virtual one). 1.1.1 came from
+its installer. Which file was loaded was read from the process.
 
 | Check | VST3 | CLAP | AU | LV2 |
 |---|---|---|---|---|
@@ -42,8 +43,10 @@ REAPER 7.80, hidden, no audio device, 48 kHz. 1.1.1 came from its installer. Whi
 | Opened and rendered at once, and from the render queue: defaults, Zero Latency on, Look-Ahead 10 ms | in time, 6 of 6 | in time, 6 of 6 | in time, 6 of 6 | in time, 6 of 6 |
 | Four sessions of 1.1.1 with settings at random: values that come back | all | all | all | all |
 | The same sessions, opened and rendered: how far off in time, 1.1.1 -> 1.1.2 | up to 1710 samples -> 0 | up to 1162 samples -> 0 | up to 1162 samples -> 0 | 0 -> 0 |
-| The same sessions, Auto Gain off and the start past: difference from 1.1.1 | -214, -216, -129, -221 dB | -201, -216, -129, -221 dB (external keys set to Internal) | -175, -216, -129, -221 dB | -167, -216, -129, -221 dB |
+| The same sessions, Auto Gain off and the start past: difference from 1.1.1 | -214, -216, -129, -221 dB | -180, -216, -129, -221 dB (external keys set to Internal) | -179, -216, -129, -221 dB | -167, -216, -129, -221 dB |
 | The editor's first pictures (from 0.1 to 1.9 s after it opens) beside a later one: pixels in another colour, 1.1.1 -> 1.1.2 | 93 % -> 0 % | 93 % -> 0 % | 93 % -> 0 % | 93 %, and it stays -> 0 % |
+| Noise plays while the editor is open: how much of its picture moves, 1.1.1 -> 1.1.2 | 24 % -> 23 % | 24 % -> 23 % | 24 % -> 23 % | 0 % -> 23 % |
+| While it plays: the window closed and opened five times, the plug-in switched offline and back, and removed, with its window open | PASS | PASS | PASS | PASS |
 
 The third session is nearly silent (-111 dBFS), so its -129 dB says little.
 
