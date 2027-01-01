@@ -13,7 +13,8 @@ in one plugin, each a pure gain stage with an exact static curve.
   reacted 4 to 8 ms early at the defaults, by the delay of the sections before them. Sessions that use an external key
   with look-ahead on can sound different for that reason; the internal key is unchanged.
 - **Renders in time:** a render that starts the moment a session opens (a render queue, the command line) is in time in
-  the CLAP and the VST3 with any setting of Zero Latency and Look-Ahead, and starts on the session's own settings.
+  the VST3, the CLAP and the Audio Unit with any setting of Zero Latency and Look-Ahead, and starts on the session's own
+  settings. With Auto Gain on, the first seconds of a render can sound slightly different from 1.1.1 for that reason.
 - **Auto Gain:** every export starts the same. A second CLAP export began with the gain learned in the first.
 - **ARA:** a clip whose file has another sample rate than the session plays, where it was silent.
 - **Spectrum displays:** sound that is only in the stereo sides is shown, where it was missing.
@@ -43,12 +44,13 @@ No standalone app.
 
 ## Checks this release passed (macOS)
 
-- The OpenPluginSDK test list on the release commit: realtime lint, clippy, every test of the crate with the SDK's
+- The OpenPluginSDK test list on the release code: realtime lint, clippy, every test of the crate with the SDK's
   conformance kit, soak over 200 seeds, strict fuzz, and the bench against its baseline.
-- Validators: auval, pluginval at strictness 10 (VST3 and Audio Unit), clap-validator, AAX Validator 6 of 6.
-- Host tests in REAPER (VST3, CLAP) and OpenGrid9 (Audio Unit, LV2): load, sound, every parameter changes the sound,
-  save and reopen, editor open and close; in REAPER also every parameter is shown in the editor.
-- The Audio Unit reports two inputs to auval, the second named "Sidechain" (1.1.0: one).
+- Validators: auval, pluginval at strictness 10 (VST3, Audio Unit and LV2), clap-validator, AAX Validator 6 of 6.
+- REAPER, beside 1.1.1, in VST3, CLAP, Audio Unit and LV2: the same parameters; the sidechain input; every section reacts
+  to an external key as it does to the same sound on its own input; renders from the command line and from the render
+  queue are in time; sessions saved by 1.1.1 open with every value and, once the start is past and with Auto Gain off,
+  sound the same.
 - Windows and Linux: built and tested by GitHub Actions (automated tests and the ARA SDK test host).
 
 ## Known limits
@@ -57,12 +59,14 @@ No standalone app.
   the reruns passed). Both times no audio reached the plugin's processing, which points at the host, but the cause is
   not proven. Reloading the plugin brings the sound back. For 1.1.1, one OpenGrid9 LV2 run had two renders of the same
   settings differ (by -44 dB); the rerun matched exactly. The cause is not known.
-- In REAPER, a VST3 instance reports a Zero Latency change one render late; CLAP reports it at once.
+- In REAPER with no audio device open, the VST3, the CLAP and the Audio Unit learn of a changed Zero Latency or Look-Ahead
+  only during the next render. That one render is shifted by the difference (10 ms for Zero Latency at the defaults); the
+  next is in time. With an audio device open, every render is in time.
 - Switching Zero Latency during playback restarts the sections, so the level rises for a moment until they catch up.
 - Very loud targets under a tight ceiling (for example -9 LUFS at -0.5 dBTP) are not reached on bright material: the
   limiter limits sample peaks, not the peaks between samples.
-- 1.1.1 has not been tested in Pro Tools; 1.1.0 was (a 1.0.0 Beta session opens with its settings, the editor and Zero
-  Latency act at once, save and reopen). The 1.1.1 AAX passed the AAX Validator.
+- 1.1.2 has not been tested in Pro Tools; 1.1.0 was (a 1.0.0 Beta session opens with its settings, the editor and Zero
+  Latency act at once, save and reopen). The 1.1.2 AAX passed the AAX Validator.
 - Logic Pro has not been tested, so the sidechain input there is checked only through auval.
 - The Windows and Linux builds have not been tested in a host. Hosts not named above have not been tested.
 

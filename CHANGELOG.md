@@ -8,8 +8,9 @@
   the old sound.
 - External key: the Gate, the Compressor and the De-Expander react in step with the key. They reacted early, by the delay
   of the sections before them (4 to 8 ms at the defaults, nothing with Zero Latency on). The internal key is unchanged.
-- CLAP: a render that starts the moment a session opens (a render queue, the command line) is in time with any setting of
-  Zero Latency and Look-Ahead. It was shifted by the difference from the defaults (10 ms with Zero Latency on).
+- VST3, CLAP and Audio Unit: a render that starts the moment a session opens (a render queue, the command line) is in time
+  with any setting of Zero Latency and Look-Ahead. It was shifted by the difference from the defaults (10 ms with Zero
+  Latency on, in the VST3 more), and in the Audio Unit it could jump into place in the middle.
 - Audio Unit, AAX and LV2: the first moment of playback or a render runs on the session's settings, where it could run on
   the defaults.
 - Audio Unit: a change made before the host starts the audio is kept in the saved session.
