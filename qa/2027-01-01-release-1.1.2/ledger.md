@@ -1,26 +1,26 @@
 # Release QA, 2027-01-01: OpenDynamics 1.1.2
 
-Source: 1aa26bb (version 1.1.2, OpenPluginSDK f97d37a), branch `release-1.1.2`; later commits change text only. Built on the
+Source: 65db931 (version 1.1.2, OpenPluginSDK b42a9f0), branch `release-1.1.2`; later commits change text only. Built on the
 owner's Mac (Apple silicon, macOS 15): universal x86_64 + arm64, minimum 11.0, all five formats, signed ad hoc. Windows x64
-and Linux x86_64: GitHub Actions run 53120733976 at 18d3377.
+and Linux x86_64: GitHub Actions run 53125453870 on the same commit.
 
 Signing, notarization, the installers and the checks of the signed bundles follow when the owner releases it.
 
 ## What changed since 1.1.1
 
-- The CLAP starts with the layout that has the sidechain. Its layout ids 0 and 1 change places; no other format uses the
-  order.
+- The CLAP starts with the layout that has the sidechain, and lists it before plain stereo, because REAPER selects the first
+  one that fits the track (OpenPluginSDK). Every layout id keeps its meaning.
 - The external key is delayed by the sections before, as the sound is (3eee92c).
-- OpenPluginSDK 247999b -> 1461b36 (`qa/2026-12-28-sdk-1461b36`) -> f97d37a, and the corrected spectrum displays.
+- OpenPluginSDK 247999b -> 1461b36 (`qa/2026-12-28-sdk-1461b36`) -> b42a9f0, and the corrected spectrum
+  displays.
 - No parameter, id or state format changed.
 
 ## Checks
 
 | Check | Result |
 |---|---|
-| Test list on 1aa26bb: lint, clippy, tests, soak, strict fuzz, bench | PASS, 6 of 6 |
-| Soak over 200 seeds on 1aa26bb | PASS |
-| `cargo test --release --workspace` on macOS (Apple silicon), Windows x64, Linux x86_64 | 128 passed, 0 failed, 14 ignored on each |
+| Test list on 65db931: lint, clippy, tests, soak over 200 seeds, strict fuzz, bench | PASS, 6 of 6 |
+| `cargo test --release --workspace` on macOS (Apple silicon), Windows x64, Linux x86_64 | 127 passed, 0 failed, 14 ignored on each |
 | ARA SDK TestHost, Windows x64 and Linux x86_64 | exit 0, 12 test cases, 0 violations on each |
 | Build: five formats, both slices, minos 11.0, version 1.1.2, signatures whole | PASS |
 | auval | PASS, 131 checks; 2 known warnings (Tail Time; Make-Up -0.000000) |
@@ -42,7 +42,8 @@ REAPER 7.80, hidden, no audio device, 48 kHz. 1.1.1 came from its installer. Whi
 | Opened and rendered at once, and from the render queue: defaults, Zero Latency on, Look-Ahead 10 ms | in time, 6 of 6 | in time, 6 of 6 | in time, 6 of 6 | in time, 6 of 6 |
 | Four sessions of 1.1.1 with settings at random: values that come back | all | all | all | all |
 | The same sessions, opened and rendered: how far off in time, 1.1.1 -> 1.1.2 | up to 1710 samples -> 0 | up to 1162 samples -> 0 | up to 1162 samples -> 0 | 0 -> 0 |
-| The same sessions, Auto Gain off and the start past: difference from 1.1.1 | -214, -216, -129, -221 dB | -201, -216, -129, -221 dB | -175, -216, -129, -221 dB | -167, -216, -129, -221 dB |
+| The same sessions, Auto Gain off and the start past: difference from 1.1.1 | -214, -216, -129, -221 dB | -201, -216, -129, -221 dB (external keys set to Internal) | -175, -216, -129, -221 dB | -167, -216, -129, -221 dB |
+| The editor's first pictures (from 0.1 to 1.9 s after it opens) beside a later one: pixels in another colour, 1.1.1 -> 1.1.2 | 93 % -> 0 % | 93 % -> 0 % | 93 % -> 0 % | 93 %, and it stays -> 0 % |
 
 The third session is nearly silent (-111 dBFS), so its -129 dB says little.
 
@@ -51,9 +52,9 @@ The third session is nearly silent (-111 dBFS), so its -129 dB says little.
 - **The start of a render.** 1.1.1 began every render on its default settings, and early or late when the delay was not the
   default one; the AU could jump into place in the middle. Auto Gain learned from that start, so a render differs at first:
   at worst 21 dB below the sound in the first half second, 49 dB in the second, 61 dB in the fifth.
-- **External key with nothing connected.** In the CLAP of 1.1.1 such a section used its own input. It hears silence now, as in
-  the VST3 of both versions. Set to Internal, such keys sound as in 1.1.1 (each section alone and all four together,
-  -211 dB or better).
+- **External key with nothing connected.** In REAPER, such a section of the 1.1.1 CLAP used its own input. It hears silence
+  now, as in the VST3 of both versions. Set to Internal, such keys sound as in 1.1.1 (each section alone and all four
+  together, -211 dB or better).
 
 ## Known
 
