@@ -4,8 +4,8 @@ Source: d65fb8a (version 1.1.2, OpenPluginSDK 6322633), branch `release-1.1.2`; 
 owner's Mac (Apple silicon, macOS 15): universal x86_64 + arm64, minimum 11.0, all five formats, signed ad hoc. Windows x64
 and Linux x86_64: GitHub Actions run 53163982955 on the same commit.
 
-The tests of the plug-in built from f5c5c5d found the faults under "Repairs". What was measured on f5c5c5d and not again
-says so.
+The tests of the plug-in built from f5c5c5d found the faults under "Repairs". The checks in hosts below ran again after them,
+with bundles of 28bd419, which is d65fb8a with other text.
 
 Signing, notarization, the installers and the checks of the signed bundles follow when the owner releases it.
 
@@ -32,7 +32,7 @@ Measured at 48 kHz. 1.1.1 has all of these faults too. Every test named here fai
 | Key Boost, Boost Freq jumps from 10 kHz to 100 Hz at +6 dB: the Compressor pressed 18 dB too much, the Gate opened 30 dB. Fast jumps ended in not-a-number until a reset | 1.9 dB and 8.3 dB for a moment, and always finite. Settings that stand still sound as before | `a_frequency_jump_shows_no_level_that_is_not_there`, `endless_jumps_stay_bounded_and_settle`, `fixed_settings_match_the_biquad` |
 | Key Boost turned up again from 0 dB began with its old level (up to +2.9 dBFS for 2 s at 20 Hz, Q 10) | Begins with silence | `boosts_its_frequency_and_leaves_the_rest` |
 | Auto Gain was too loud for a moment: up to 3 dB at the start of a render, 1.5 dB after a long pause, 12 dB after a Gate had been closed for 20 s over sound at -30 dBFS | 0.0 dB after the pause and the Gate. The start of a render: see "Saved sessions" | `auto_gain_leaves_an_unchanged_sound_alone`, `holds_while_the_output_is_silent` |
-| CLAP in REAPER 7.79: no sidechain | Layout number 0 has it. Not tried in REAPER 7.79 yet | `layout_numbers_stay` |
+| CLAP in REAPER 7.79: no sidechain | Layout number 0 has it. In REAPER 7.79 on a second Mac (M1) the sidechain works: 14 checks, all passed | `layout_numbers_stay` |
 | VST3, a value sent at the first sample: Zero Latency up to 1.3 dB off, Delta faded in over 40 ms | Both count from that sample. In the finished VST3, 57 controls change the sound, and none of them is late | `reset_lands_zero_latency_and_delta` |
 | A faded switch looked off, also when it was on (the Decompressor's Ceiling Type, the Limiter's Auto Release) | Shows its value in grey, looked at in all seven themes | `a_faded_switch_shows_its_value` |
 | The manual said the opposite of what Auto Attack and Auto Release do in the Gate and the De-Expander | Says what they do in every section. A sentence on the true peak after the first APPLY is new | |
@@ -64,14 +64,16 @@ Freq jumps (1.9, 8.3 and 3.1 dB).
 | AAX Validator | 6 of 6; known warning (gaps between registered fields) |
 | 40 sessions with settings at random, saved by 1.1.1 and opened by 1.1.2, and the other way round (the finished VST3 in a small host without a window) | every value comes back |
 | 108 controls changed before the audio starts, then saved (the finished AU, same host) | none lost |
-| auval, on f5c5c5d; not repeated, because it needs the Audio Unit installed | PASS, 131 checks; 2 known warnings (Tail Time; Make-Up -0.000000) |
-| pluginval with the AU, on f5c5c5d; not repeated for the same reason | PASS; it warns "Disabling non-main buses failed", as 1.1.1 does |
+| auval | PASS, 131 checks; 2 known warnings (Tail Time; Make-Up -0.000000) |
+| pluginval strictness 10 without its window tests: AU | PASS; it warns "Disabling non-main buses failed", as 1.1.1 does |
+| Saving without a pause while sound plays and 16 threads keep the Mac busy (the finished VST3 in the small host) | 257,794 saves in 30 s, every sample the same |
+| Every control in the editor: it is on a page, its picture changes with its value, and the mouse moves its own parameter and no other (28bd419, a test without a host) | 108 of 108 |
 | Pictures in the manual beside today's editor, 2x | 11 of 11 the same, one of them new (the faded Ceiling Type). In the two 3D views 125 and 165 of 3 million pixels differ by one colour step, as before the repairs |
 
 ## In REAPER, beside 1.1.1
 
-Measured on f5c5c5d, before the repairs, and not repeated here. REAPER 7.80, hidden, 48 kHz, no audio device (for the last two
-rows a silent virtual one). 1.1.1 came from its installer. Which file was loaded was read from the process.
+The finished bundles of 28bd419. REAPER 7.80, hidden, 48 kHz, no audio device (for the two rows with sound playing a silent
+virtual one). 1.1.1 came from its installer. Which file was loaded was read from the process.
 
 | Check | VST3 | CLAP | AU | LV2 |
 |---|---|---|---|---|
@@ -82,10 +84,17 @@ rows a silent virtual one). 1.1.1 came from its installer. Which file was loaded
 | Opened and rendered at once, and from the render queue: defaults, Zero Latency on, Look-Ahead 10 ms | in time, 6 of 6 | in time, 6 of 6 | in time, 6 of 6 | in time, 6 of 6 |
 | Four sessions of 1.1.1 with settings at random: values that come back | all | all | all | all |
 | The same sessions, opened and rendered: how far off in time, 1.1.1 -> 1.1.2 | up to 1710 samples -> 0 | up to 1162 samples -> 0 | up to 1162 samples -> 0 | 0 -> 0 |
-| The same sessions, Auto Gain off and the start past: difference from 1.1.1 | -214, -216, -129, -221 dB | -180, -216, -129, -221 dB (external keys set to Internal) | -179, -216, -129, -221 dB | -167, -216, -129, -221 dB |
+| The same sessions, Auto Gain off and the start past: difference from 1.1.1 | -214, -216, -129, -221 dB | -201, -216, -129, -221 dB (external keys set to Internal) | -179, -216, -129, -221 dB | -167, -216, -129, -221 dB |
+| Zero Latency and Look-Ahead moved by automation: loudest moment beside a render without it | +0.0 dB | +0.0 dB | +0.0 dB | +0.0 dB |
 | The editor's first pictures (from 0.1 to 1.9 s after it opens) beside a later one: pixels in another colour, 1.1.1 -> 1.1.2 | 93 % -> 0 % | 93 % -> 0 % | 93 % -> 0 % | 93 %, and it stays -> 0 % |
 | Noise plays while the editor is open: how much of its picture moves, 1.1.1 -> 1.1.2 | 24 % -> 23 % | 24 % -> 23 % | 24 % -> 23 % | 0 % -> 23 % |
 | While it plays: the window closed and opened five times, the plug-in switched offline and back, and removed, with its window open | PASS | PASS | PASS | PASS |
+| Every control moved: heard, and, if it is on the window's first page, shown; saved and reopened; the window opened and reopened (9 checks) | PASS (own name) | PASS | PASS | PASS |
+| The same in OpenGrid9, which has no window there (6 checks) | PASS (own name) | not a CLAP host | PASS (own name) | PASS (own name) |
+
+"Own name": a build of the same commit with a name and ids of its own, so that it loads beside the installed 1.1.1.
+Not heard in the sweeps, for a reason: the four Key Source controls, because nothing is connected to the sidechain there (the
+external key has rows of its own), and Auto Target and Auto Ceiling, which only APPLY uses.
 
 The third session is nearly silent (-111 dBFS), so its -129 dB says little.
 
@@ -93,8 +102,8 @@ The third session is nearly silent (-111 dBFS), so its -129 dB says little.
 
 - **The start of a render.** 1.1.1 began every render on its default settings, and early or late when the delay was not the
   default one; the AU could jump into place in the middle. Auto Gain learned from that start, so a render differs at
-  first: on f5c5c5d at worst 21 dB below the sound in the first half second, 49 dB in the second, 61 dB in the fifth. With
-  d65fb8a, 40 sessions with settings at random have the level of 1.1.1 within 0.2 dB from the second second on.
+  first: in the four sessions above at worst 21 dB below the sound in the first half second, 49 dB in the second, 61 dB in
+  the fifth (1.1.1 moved into place; the half seconds in which it jumped are left out). 40 more sessions with settings at random have the level of 1.1.1 within 0.2 dB from the second second on.
 - **External key with nothing connected.** In REAPER, such a section of the 1.1.1 CLAP used its own input. It hears silence
   now, as in the VST3 of both versions. Set to Internal, such keys sound as in 1.1.1 (each section alone and all four
   together, -211 dB or better).
@@ -113,7 +122,5 @@ The third session is nearly silent (-111 dBFS), so its -129 dB says little.
 
 ## Not run here
 
-- Any host with the build of d65fb8a: REAPER 7.80 and 7.79 (the CLAP's sidechain), OpenGrid9. The sweep over every parameter
-  (heard and shown), save and reopen, editor open and close have a QA run of their own on this branch.
-- auval and pluginval with the Audio Unit of d65fb8a.
-- Pro Tools (1.1.0 was checked there), Logic Pro (not installed), any host on Windows and Linux.
+- The signed bundles and the installers, which do not exist yet.
+- Pro Tools (1.1.0 was checked there), Logic Pro (not installed), any host on Windows and Linux, a Mac with an Intel processor.

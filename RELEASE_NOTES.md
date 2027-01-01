@@ -58,6 +58,7 @@ No standalone app.
   to an external key as it does to the same sound on its own input; renders from the command line and from the render
   queue are in time; sessions saved by 1.1.1 open with every value and, once the start is past and with Auto Gain off,
   sound the same.
+- OpenGrid9 in VST3, Audio Unit and LV2: every control acts, and a saved session comes back with every value.
 - Windows and Linux: built and tested by GitHub Actions (automated tests and the ARA SDK test host).
 
 ## Known limits
