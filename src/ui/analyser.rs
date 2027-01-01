@@ -89,27 +89,26 @@ impl Spectrum {
         self.lo * (self.hi / self.lo).powf(i as f32 / n as f32)
     }
 
-    /// Takes the newest samples (L and R are averaged when both given) and updates the bands.
+    /// Takes the newest samples and updates the bands: at each frequency the louder of the two channels, so
+    /// what only one of them or only the stereo sides carry shows too.
     pub fn update(&mut self, left: &[f32], right: Option<&[f32]>, sample_rate: f32, dt: f32) {
         let size = self.re.len();
         let take = left.len().min(size);
         let off = left.len() - take;
+        // Two real signals in one FFT: left as its real part, right as its imaginary part.
         for i in 0..size {
-            let s = if i < size - take {
-                0.0
+            let (l, r) = if i < size - take {
+                (0.0, 0.0)
             } else {
                 let j = off + i - (size - take);
-                match right {
-                    Some(r) => 0.5 * (left[j] + r.get(j).copied().unwrap_or(0.0)),
-                    None => left[j],
-                }
+                (left[j], right.and_then(|r| r.get(j)).copied().unwrap_or(0.0))
             };
-            self.re[i] = s * self.window[i];
-            self.im[i] = 0.0;
+            (self.re[i], self.im[i]) = (l * self.window[i], r * self.window[i]);
         }
         fft(&mut self.re, &mut self.im, &self.twiddle);
-        // Power per bin, scaled so a full-scale sine reads 0 dB (Hann has gain 0.5).
-        let norm = 16.0 / (size as f32 * size as f32);
+        // Power per bin, scaled so a full-scale sine reads 0 dB (Hann has gain 0.5). With a = X[k] and
+        // b = X[size - k] the left channel has |a + conj b|^2 / 4 and the right one |a - conj b|^2 / 4.
+        let norm = 4.0 / (size as f32 * size as f32);
         let half = size / 2;
         let bin_hz = sample_rate / size as f32;
         let fall = self.decay_db_s * dt.max(0.0);
@@ -120,7 +119,8 @@ impl Spectrum {
             let (lo, hi) = (lo.clamp(1, half - 1), hi.clamp(1, half - 1));
             let mut p = 0.0f32;
             for k in lo..=hi.max(lo) {
-                p = p.max(self.re[k] * self.re[k] + self.im[k] * self.im[k]);
+                let (a, b) = ((self.re[k], self.im[k]), (self.re[size - k], self.im[size - k]));
+                p = p.max(a.0 * a.0 + a.1 * a.1 + b.0 * b.0 + b.1 * b.1 + 2.0 * (a.0 * b.0 - a.1 * b.1).abs());
             }
             let level = (10.0 * (p * norm).max(1e-14).log10()).max(SPECTRUM_FLOOR);
             let old = self.db[b];
@@ -148,6 +148,27 @@ mod tests {
         assert!(peak > -2.0 && peak < 1.0, "peak {peak} dB");
         let far = s.db[s.db.len() - 5];
         assert!(far < -60.0, "far band {far}");
+    }
+
+    /// Sound in one channel only, or only in the stereo sides (opposite signals), reads like the same sound in both.
+    #[test]
+    fn one_channel_and_the_sides_read_like_both() {
+        let sr = 48_000.0;
+        let tone = |hz: f32, gain: f32| -> Vec<f32> { (0..4096).map(|i| gain * (2.0 * PI * hz * i as f32 / sr).sin()).collect() };
+        let read = |l: &[f32], r: &[f32], hz: f32| {
+            let mut s = Spectrum::new(4096, 120, 20.0, 20_000.0);
+            s.update(l, Some(r), sr, 0.0);
+            (0..120).filter(|&i| (s.freq(i) / hz - 1.0).abs() < 0.1).map(|i| s.db[i]).fold(SPECTRUM_FLOOR, f32::max)
+        };
+        let (x, minus, none, other) = (tone(1000.0, 0.5), tone(1000.0, -0.5), vec![0.0; 4096], tone(5000.0, 0.05));
+        let both = read(&x, &x, 1000.0);
+        assert!((both + 6.0).abs() < 1.0, "both: {both} dB");
+        for (what, l, r) in [("left", &x, &none), ("right", &none, &x), ("sides", &x, &minus), ("another tone right", &x, &other)] {
+            let level = read(l, r, 1000.0);
+            assert!((level - both).abs() < 0.01, "{what}: {level} dB, both: {both} dB");
+        }
+        let quiet = read(&x, &other, 5000.0);
+        assert!((quiet - both + 20.0).abs() < 0.1, "5 kHz, 20 dB softer, on the right only: {quiet} dB");
     }
 
     /// The pre-change FFT, with `sin_cos` inside each butterfly: the reference for the cached one.

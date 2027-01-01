@@ -12,6 +12,9 @@
 - VST3 on Linux: closing the editor while the parameter menu is open no longer crashes REAPER, and Escape no longer opens
   a second menu.
 - Windows and Linux: a control's hover highlight clears when the pointer leaves the editor.
+- The spectrum displays show the louder of the two channels at each frequency. Sound that is only in the stereo sides was
+  missing from them, and sound in one channel read 6 dB low. Mono and centred sound reads as before, wide stereo sound reads
+  higher (about 4 dB when the channels have nothing in common). The sound of the plugin is unchanged.
 
 ## 1.1.1 (unreleased)
 
