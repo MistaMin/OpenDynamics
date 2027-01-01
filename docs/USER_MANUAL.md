@@ -70,7 +70,8 @@ can type a value into a host's parameter field in the same form (`-18 dB`, `4:1`
 | Key Boost, Boost Freq, Boost Q | A bell on the key signal, to make the section listen more (or less) to one frequency range. HP, LP and the bell work at the same time |
 | Mix | Blends the processed signal with the dry signal (where the section has it) |
 
-The external key is available where the host offers a sidechain input to the plugin.
+The external key is available where the host offers a sidechain input to the plugin. Send a signal there first: with
+nothing connected, a section with an external key can hear silence, so the Gate closes and the Compressor does nothing.
 
 ## Decompressor
 
