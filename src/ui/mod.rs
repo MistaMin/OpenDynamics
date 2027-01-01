@@ -1536,6 +1536,32 @@ mod tests {
         println!("{checked} controls checked");
     }
 
+    /// Every switch that is faded, also with Zero Latency on, still shows its value.
+    #[test]
+    fn a_faded_switch_shows_its_value() {
+        let mut seen = vec![];
+        for tab in 0..SECTIONS {
+            for p in panel_states(tab) {
+                let mut e = DynEditor::new(EditorHost::detached());
+                e.param_changed(P_ZERO_LATENCY, 1.0);
+                e.select(tab);
+                e.open_panel(p);
+                for c in e.cells.clone().iter().filter(|c| c.dim && matches!(c.kind, Kind::Pill | Kind::Segmented)) {
+                    let (x, y, w, h) = (c.rect.0 as usize, c.rect.1 as usize, c.rect.2 as usize, c.rect.3 as usize);
+                    let mut look = |v: f32| {
+                        e.param_changed(c.param, v);
+                        let f = e.render(1.0);
+                        (y..y + h).flat_map(|row| f.pixels[row * f.width + x..][..w].to_vec()).collect::<Vec<u32>>()
+                    };
+                    let id = INFO.params[c.param].id;
+                    assert!(look(0.0) != look(1.0), "{id} looks the same on and off");
+                    seen.push(id);
+                }
+            }
+        }
+        assert_eq!(seen, ["decomp.ceilingType", "limit.autoRelease"]);
+    }
+
     #[test]
     fn controls_stay_inside_the_page_and_do_not_overlap() {
         let mut e = DynEditor::new(EditorHost::detached());
