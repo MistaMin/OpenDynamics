@@ -142,6 +142,19 @@ fn ceiling_reports_reduction() {
     assert!(l.iter().any(|v| v.abs() > 0.15));
 }
 
+/// Zero Latency pauses the look-ahead ceiling. It comes back empty, without the sound it held at the switch.
+#[test]
+fn zero_latency_brings_no_old_sound_back() {
+    let mut m = with(&[]);
+    m.process(&mut dc(-6.0, 512), &mut dc(-6.0, 512));
+    let (mut l, mut r) = (vec![0.0f32; 512], vec![0.0f32; 512]);
+    for zero in [true, false] {
+        m.set_zero_latency(zero);
+        m.process(&mut l, &mut r);
+        assert!(l.iter().all(|v| *v == 0.0), "zero latency {zero}");
+    }
+}
+
 #[test]
 fn range_limits_the_boost() {
     for &r in &[0.0f32, 1.0, 6.0, 12.0, 24.0] {

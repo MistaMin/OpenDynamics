@@ -622,6 +622,9 @@ impl Module for Decompressor {
 
     fn set_zero_latency(&mut self, on: bool) {
         self.zero = on;
+        // Only one of the two ceilings runs; the other still holds the sound of the last switch.
+        self.lim.clear();
+        self.zl_g = 1.0;
         self.update();
     }
 

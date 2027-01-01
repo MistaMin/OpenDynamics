@@ -60,7 +60,7 @@ can type a value into a host's parameter field in the same form (`-18 dB`, `4:1`
 | Ratio | The slope of the curve beyond the threshold |
 | Knee | The width in dB of the soft knee, centred on the threshold |
 | Attack, Release | How fast the gain moves towards more and less reduction |
-| Auto Attack, Auto Release | Adapt attack and release to the programme: faster on short peaks, slower on sustained material |
+| Auto Attack, Auto Release | Adapt attack and release to the programme: in the Compressor, the Decompressor and the Limiter they are faster on short peaks and slower on sustained material. The Gate / Expander and the De-Expander work on the quiet passages, so there it is the other way round: slower for a short peak in a quiet passage, faster after a long loud one |
 | Look-Ahead | Delays the audio so the gain is in place on a transient's first sample. Adds latency; ignored under Zero Latency |
 | Stereo Link | 100% acts on both channels together, 0% on each channel by itself |
 | Detector | Peak or RMS (and Transient on the Decompressor) |
@@ -70,7 +70,8 @@ can type a value into a host's parameter field in the same form (`-18 dB`, `4:1`
 | Key Boost, Boost Freq, Boost Q | A bell on the key signal, to make the section listen more (or less) to one frequency range. HP, LP and the bell work at the same time |
 | Mix | Blends the processed signal with the dry signal (where the section has it) |
 
-The external key is available where the host offers a sidechain input to the plugin.
+The external key is available where the host offers a sidechain input to the plugin. Send a signal there first: with
+nothing connected, a section with an external key can hear silence, so the Gate closes and the Compressor does nothing.
 
 ## Decompressor
 
@@ -138,7 +139,9 @@ ceiling. The gain goes through the limiter first, then Input Gain; a programme l
 with Output Gain.
 
 Without ARA: play the song with LEARN on, then APPLY. LEARN and APPLY again measures the result and corrects it; two
-or three rounds land within a dB of the target.
+or three rounds land within a dB of the target. With very quiet, bright sound the true peak can end up to 1 dB over the
+ceiling after the first APPLY, 0.4 dB after the second and 0.2 dB after the third, so LEARN and APPLY again until it
+stays under.
 
 With ARA (macOS: VST3, Audio Unit and CLAP; Windows and Linux: VST3; in a host that supports ARA 2): the host gives OpenDynamics each clip's
 whole audio. The panel shows the selected clip's loudness (with no selection, the newest clip), and APPLY renders the
